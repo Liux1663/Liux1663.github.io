@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://liux1663.github.io/stillinkstudio/sitemap.xml
