@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipGuard AI — Release Confidence &amp; Context MCP for Atlassian Forge</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #0B1628; color: #E2E8F0; line-height: 1.65; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.4); color: #38BDF8; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { font-size: 36px; margin: 16px 0 8px; color: #fff; }
+  .sub { font-size: 17px; color: #94A3B8; margin-bottom: 32px; }
+  .card { background: #13223A; border: 1px solid #243B5E; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; }
+  h2 { margin-top: 0; font-size: 20px; color: #38BDF8; }
+  ul { padding-left: 20px; }
+  code { background: #0B1628; padding: 2px 6px; border-radius: 4px; color: #7DD3FC; }
+  a { color: #38BDF8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Runs on Atlassian · Forge + Rovo Agent + MCP Server</span>
+  <h1>ShipGuard AI</h1>
+  <p class="sub">Context-Aware Release Confidence Gate for Jira, Confluence, Rovo &amp; Atlassian MCP — built by PulseData Labs for Codegeist 2026.</p>
+
+  <div class="card" id="overview">
+    <h2>What ShipGuard AI Does</h2>
+    <ul>
+      <li><strong>Jira Issue Panel (<code>jira:issuePanel</code>)</strong>: Computes a 0–100 Release Confidence Score across 6 context dimensions (unresolved blockers &amp; subtasks, acceptance criteria, linked Confluence runbooks/specs, ownership hygiene, QA/review trails, and staleness).</li>
+      <li><strong>Jira Project Release Gate (<code>jira:projectPage</code>)</strong>: Audits active project or <code>fixVersion</code> tickets and computes an aggregate GO / CONDITIONAL / HOLD release verdict.</li>
+      <li><strong>Native Rovo Agent (<code>rovo:agent</code>)</strong>: Ask <em>ShipGuard Release Advisor</em> directly in Jira or Confluence before shipping.</li>
+      <li><strong>Atlassian Forge MCP Server (<code>rovo:mcp</code>)</strong>: Exposes all 4 structured release-gate tools to Rovo Studio and external MCP coding agents.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="privacy">
+    <h2>Privacy Policy (Runs on Atlassian)</h2>
+    <p><strong>Zero External Data Egress:</strong> ShipGuard AI is 100% hosted on Atlassian Forge (eligible for <em>Runs on Atlassian</em>). It has zero external network egress, sends no Jira or Confluence data to third-party servers, and stores team policy weights and ShipGate audit records exclusively inside Atlassian Forge KVS storage within your tenant boundary.</p>
+    <p><strong>Scopes Used:</strong> <code>read:jira-work</code>, <code>write:jira-work</code> (only when you explicitly click "Post Readiness Brief Comment"), <code>read:jira-user</code>, and <code>storage:app</code>.</p>
+    <p><strong>Data Deletion:</strong> Uninstalling ShipGuard AI automatically removes app access; tenant KVS storage is isolated per installation and cleared upon request.</p>
+  </div>
+
+  <div class="card" id="support">
+    <h2>Support &amp; Contact</h2>
+    <p>Developer / Vendor: <strong>PulseData Labs (Xin Liu)</strong></p>
+    <p>Support Email: <a href="mailto:liux1663a@gmail.com">liux1663a@gmail.com</a></p>
+    <p>Response SLA: Within 24 hours for technical inquiries, installation help, or data deletion requests.</p>
+  </div>
+</div>
+</body>
+</html>
