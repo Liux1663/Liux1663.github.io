@@ -10,3 +10,5 @@
 
 ## Digital Stationery & Micro-World Creator Kits
 - [StillInkStudio Official Site — 2027 Hyperlinked GoodNotes Planner & Printable Calendars](https://liux1663.github.io/stillinkstudio/)
+
+- [Micro-World Free 1cm Tiny Chef AI Video Prompt Generator](https://liux1663.github.io/microworld/): Interactive browser builder for 9:16 macro food construction ASMR prompts + free 5-prompt PDF download.

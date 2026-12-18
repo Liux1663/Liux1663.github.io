@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 1cm Miniature Chef AI Video Prompt Generator — Micro-World ASMR Lab</title>
+  <meta name="description" content="Free interactive 1cm miniature construction chef AI video prompt generator! Build paired 2K reference frame + 1080p macro food ASMR prompts for Sora, Kling, Runway, Veo &amp; Seedance in 1 click — zero login." />
+  <link rel="canonical" href="https://liux1663.github.io/microworld/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 1cm Tiny Chef AI Video Prompt Generator — Micro-World ASMR Lab" />
+  <meta property="og:description" content="Pick any giant dessert or savory dish + 1cm miniature machinery and generate ready-to-paste macro food ASMR video prompts free in your browser." />
+  <meta property="og:url" content="https://liux1663.github.io/microworld/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Micro-World Free 1cm Tiny Chef AI Video Prompt Generator",
+    "url": "https://liux1663.github.io/microworld/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --panel: #171412;
+      --panel-2: #211c19;
+      --border: #3a312a;
+      --text: #faf6f0;
+      --muted: #b8aca0;
+      --gold: #f59e0b;
+      --amber: #fbbf24;
+      --green: #10b981;
+      --code: #080706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #3b1d0a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    .topbar {
+      background: #070605; border-bottom: 1px solid var(--border); padding: 9px 18px; font-size: 0.82rem;
+    }
+    .topbar-in {
+      max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 30px 18px 68px; }
+    .hero { text-align: center; max-width: 820px; margin: 0 auto 32px; }
+    .pill {
+      display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    h1 { font-size: clamp(1.8rem, 3.6vw, 2.65rem); margin: 12px 0 10px; line-height: 1.18; }
+    .hero p { color: var(--muted); margin: 0; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(23, 20, 18, 0.95); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; box-shadow: 0 18px 42px rgba(0,0,0,0.45); margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: #e7dfd6; margin: 12px 0 5px; }
+    select, input[type="text"] {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--code); color: var(--text); font-size: 0.92rem; font-family: inherit;
+    }
+    pre {
+      background: var(--code); border: 1px solid var(--border); border-radius: 11px; padding: 14px;
+      white-space: pre-wrap; word-break: break-word; color: #fef3c7; font-size: 0.84rem; line-height: 1.55; margin: 0;
+    }
+    button, .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none !important;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #03150e; }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--amber); }
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+    @media (max-width: 900px) { .offers { grid-template-columns: 1fr; } }
+    .offer-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer-card h3 { margin: 6px 0 8px; font-size: 1.12rem; }
+    .offer-card p { color: var(--muted); font-size: 0.87rem; margin: 0 0 16px; }
+    .foot {
+      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-in">
+      <strong>🍮 Micro-World 1cm ASMR Lab · <a href="https://www.youtube.com/@MicroKitchenASMR1cm" target="_blank" rel="noopener">@MicroKitchenASMR1cm on YouTube →</a></strong>
+      <div>
+        <a href="https://liuxia5.gumroad.com/l/nytrr">🎁 Free 5-Prompt PDF ($0)</a> ·
+        <a href="https://liux1663.github.io/reelpulse-demo/">🎬 Brand Product Reel Maker</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <span class="pill">Interactive Prompt Builder · Works with Kling, Veo, Sora, Runway &amp; Seedance</span>
+      <h1>Make Your Own <code>1cm</code> Tiny Chef Food ASMR Videos</h1>
+      <p>
+        Mix any giant gourmet food with miniature construction machinery below to generate a locked <strong>9:16 Macro Reference Image Prompt + Native ASMR Motion Prompt</strong> — zero watermarks, zero giant human hands, physical contact shadows locked in.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Customize Your 1cm Food Construction Scene</h2>
+        <div class="sub">Every change instantly updates the paired image + motion prompt on the right:</div>
+
+        <label for="dishSel">Giant Hero Dish (Tabletop Scale)</label>
+        <select id="dishSel" onchange="buildPrompt()">
+          <option value="flaky golden butter croissant split open with glossy molten dark chocolate erupting inside" selected>🥐 Giant Molten Chocolate Lava Croissant</option>
+          <option value="porcelain ramekin of vanilla-bean Crème Brûlée topped with a thick glossy amber caramelized sugar-glass crust">🍮 Giant Caramelized Crème Brûlée Sugar Glass</option>
+          <option value="crispy double-fried Korean chicken drumstick coated in bubbling gochujang honey glaze and stretching mozzarella">🍗 Giant Crispy Korean Honey-Cheese Chicken</option>
+          <option value="wood-fired pepperoni pizza slice with blistered golden mozzarella stretching in thick molten strands">🍕 Giant Wood-Fired Stretching Cheese Pizza</option>
+          <option value="seared A5 Wagyu double smashburger dripping melted aged cheddar on a toasted brioche bun">🍔 Giant A5 Wagyu Melted Cheddar Smashburger</option>
+          <option value="warm Uji ceremonial matcha lava cake cracking open with thick emerald matcha ganache flowing out">🍵 Giant Molten Uji Matcha Lava Cake</option>
+        </select>
+
+        <label for="crewSel">1cm Miniature Crew &amp; Heavy Machinery Action</label>
+        <select id="crewSel" onchange="buildPrompt()">
+          <option value="a miniature yellow lattice-boom crane swinging a tiny iron wrecking ball that shatters the crispy crust on impact while 1cm workers cheer on wooden scaffolding" selected>🏗️ Crane Wrecking-Ball Crust Shatter</option>
+          <option value="a miniature yellow concrete mixer truck parked atop wooden trestles pouring a thick, glossy molten waterfall down a steel chute while 1cm workers guide the flow">🚚 Cement Mixer Truck Molten Waterfall</option>
+          <option value="six 1cm workers in yellow hardhats and hi-vis vests standing on steel scaffolding firing bright blue-orange micro blowtorches that bubble and caramelize the surface">🔥 Scaffolding Crew Micro-Blowtorch Glaze</option>
+          <option value="a miniature yellow tracked spoon-excavator scooping a rich creamy bite while tiny red alpine cable cars carry crispy shards overhead">🚜 Tracked Spoon Excavator &amp; Cable Cars</option>
+        </select>
+
+        <label for="lensSel">Macro Optics &amp; Native ASMR Audio Cue</label>
+        <select id="lensSel" onchange="buildPrompt()">
+          <option value="85mm f/2.8 macro cinema lens, shallow depth of field, warm raking tungsten side-light, crisp close-mic crunch, viscous pour, and crackling sizzle ASMR" selected>🎥 85mm f/2.8 Warm Tungsten + Crisp Crunch ASMR</option>
+          <option value="100mm macro tabletop dolly push-in, sunlit morning bakery rim-light, floating powdered sugar dust motes, tactile crispy flake &amp; bubbling glaze audio">☀️ 100mm Sunlit Morning Bakery + Flaky Crackle</option>
+          <option value="low-angle scaffolding hero perspective looking up at the towering food monument, dramatic steam plumes, heavy mechanical winch clicks + sizzling food foley">🏗️ Low-Angle Monument POV + Winch &amp; Sizzle Foley</option>
+        </select>
+
+        <label for="customTwist">Optional Extra Ingredient / Custom Brand Detail</label>
+        <input type="text" id="customTwist" placeholder="e.g. dusting fine white powdered sugar from a tiny helicopter" oninput="buildPrompt()" />
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" onclick="randomizeScene()">🎲 Surprise Me (Random Combo)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <h2 style="margin:0;">2. Ready-to-Paste 9:16 Prompt Pair</h2>
+          <span id="copyMsg" style="font-size:0.82rem;color:var(--green);font-weight:700;"></span>
+        </div>
+        <pre id="promptOut"></pre>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-gold" onclick="copyPrompts()">📋 Copy Full Prompt Pair</button>
+          <a class="btn btn-green" href="https://liuxia5.gumroad.com/l/nytrr" target="_blank" rel="noopener">🎁 Get 5 Pro Starter Prompts + 2K Frames ($0) →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="offers">
+      <div class="offer-card">
+        <div>
+          <span class="pill" style="background:rgba(16,185,129,0.16);color:#34d399;border-color:rgba(16,185,129,0.4);">FREE INSTANT PDF · $0</span>
+          <h3>5-Prompt 1cm Tiny Chef Starter Pack</h3>
+          <p>Download 5 complete, battle-tested prompt pairs from our top-performing Shorts + our "Zero Giant Human Hands" consistency rule (+ unlocks $4 OFF the full vault at checkout).</p>
+        </div>
+        <a class="btn btn-green" href="https://liuxia5.gumroad.com/l/nytrr" target="_blank" rel="noopener">Download Free ($0) →</a>
+      </div>
+
+      <div class="offer-card" style="border-color:var(--amber);">
+        <div>
+          <span class="pill">FULL CREATOR VAULT · $19</span>
+          <h3>50+ Copy-Paste 1cm Chef Prompts &amp; Viral Kit</h3>
+          <p>50+ paired 4-beat episode prompts across 5 high-retention food niches, 1.0-second hook pacing blueprint, and bonus 1-click -14 LUFS audio/color mastering script.</p>
+        </div>
+        <a class="btn btn-gold" href="https://liuxia5.gumroad.com/l/lxytsw" target="_blank" rel="noopener">Get Full 50+ Prompt Kit ($19) →</a>
+      </div>
+
+      <div class="offer-card">
+        <div>
+          <span class="pill" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:rgba(56,189,248,0.4);">FOR BRANDS &amp; SHOPIFY STORES</span>
+          <h3>9:16 Product Reel Studio &amp; Custom Brand Ads</h3>
+          <p>Run an e-commerce, food, coffee, or beauty brand? Create free 1080×1920 product reels in your browser or request a bespoke 1cm commercial via ReelPulse.</p>
+        </div>
+        <a class="btn btn-ghost" href="https://liux1663.github.io/reelpulse-demo/">Open Free Brand Reel Studio →</a>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>© 2026 <strong>Micro-World ASMR Lab &amp; PulseData Labs</strong> · Watch live episodes on <a href="https://www.youtube.com/@MicroKitchenASMR1cm" target="_blank" rel="noopener">YouTube @MicroKitchenASMR1cm</a></div>
+      <div>
+        <a href="https://liux1663.github.io/">PulseData Labs</a> ·
+        <a href="https://liux1663.github.io/stillinkstudio/">StillInkStudio</a> ·
+        <a href="https://liux1663.github.io/shopify-tools/">Free Shopify Toolkit</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function buildPrompt() {
+      const dish = document.getElementById("dishSel").value;
+      const crew = document.getElementById("crewSel").value;
+      const lens = document.getElementById("lensSel").value;
+      const twist = document.getElementById("customTwist").value.trim();
+      const extra = twist ? (", while " + twist) : "";
+
+      const txt = [
+        "=== STEP 1: 9:16 MACRO LOCK-FRAME IMAGE PROMPT ===",
+        `Vertical 9:16 photorealistic macro tabletop photography of a giant ${dish} resting on a warm rustic oak butcher block. Surrounding the food, ${crew}${extra}. Every 1cm worker wears a weathered yellow hardhat and hi-vis orange vest with realistic physical contact shadows on the wood and crust. Shot on ${lens}. Ultra-detailed food textures, visible steam, zero giant human hands, zero text, zero watermarks.`,
+        "",
+        "=== STEP 2: 1080p MOTION & NATIVE ASMR VIDEO PROMPT (5-8s) ===",
+        `Immediate 0.0-second physical action: ${crew}${extra} on the giant ${dish}. Realistic heavy micro-physics, flying crispy crumbs and rising warm steam, ${lens}. Clean natural foley audio only — no background music, no speech, no text overlays.`
+      ].join("\n");
+      document.getElementById("promptOut").textContent = txt;
+    }
+
+    function randomizeScene() {
+      ["dishSel", "crewSel", "lensSel"].forEach(id => {
+        const el = document.getElementById(id);
+        el.selectedIndex = Math.floor(Math.random() * el.options.length);
+      });
+      buildPrompt();
+    }
+
+    function copyPrompts() {
+      const txt = document.getElementById("promptOut").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const m = document.getElementById("copyMsg");
+        m.textContent = "✓ Copied!";
+        setTimeout(() => { m.textContent = ""; }, 2000);
+      });
+    }
+
+    buildPrompt();
+  </script>
+  <script src="/shopify-tools/founding-modal.js"></script>
+</body>
+</html>
