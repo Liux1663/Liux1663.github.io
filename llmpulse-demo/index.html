@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify llms.txt &amp; AI Search (ChatGPT / Perplexity) GEO Generator — LLMPulse</title>
+  <meta name="description" content="Free 100% client-side Shopify llms.txt generator, AI Search (ChatGPT, Perplexity, Gemini) GEO readiness audit, Schema.org Product + FAQPage JSON-LD builder, and robots.txt.liquid AI crawler rules." />
+  <meta property="og:title" content="Free Shopify llms.txt &amp; ChatGPT / Perplexity GEO Generator — LLMPulse" />
+  <meta property="og:description" content="Audit your Shopify store's AI Search visibility (0-100 score) and generate production-ready llms.txt, JSON-LD, and robots.txt.liquid in 30 seconds. Zero login, 100% client-side." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://liux1663.github.io/llmpulse-demo/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LLMPulse Free Shopify llms.txt & AI Search GEO Generator",
+    "url": "https://liux1663.github.io/llmpulse-demo/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "PulseData Labs"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --panel-2: #192340;
+      --border: #28365e;
+      --text: #eef2ff;
+      --muted: #9aa8cc;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --code-bg: #080d1a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge-green {
+      background: rgba(52, 211, 153, 0.14); color: var(--accent-2); border-color: rgba(52, 211, 153, 0.35);
+    }
+    .hero { text-align: left; margin-bottom: 26px; }
+    .hero h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 10px 0; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 820px; margin: 0; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(19, 27, 49, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin: 11px 0 5px; }
+    input[type="text"], input[type="url"], textarea, select {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--code-bg); color: var(--text); font-size: 0.9rem; font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 68px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+    .fetch-bar { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .fetch-bar input { flex: 1; min-width: 210px; }
+    button {
+      cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.88rem;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04111d; }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .status-msg { font-size: 0.82rem; margin-top: 7px; color: var(--accent-2); min-height: 18px; }
+    .check-list { display: grid; gap: 8px; margin-top: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 9px;
+      background: var(--panel-2); border: 1px solid rgba(40, 54, 94, 0.8); font-size: 0.86rem; cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--accent-2); transform: scale(1.12); }
+    .score-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 16px; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .score-num { font-size: 2.1rem; font-weight: 800; line-height: 1; }
+    .bar-wrap { flex: 1; }
+    .bar-track { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #f59e0b, #34d399); transition: width 0.25s ease; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 13px; border-radius: 8px; background: var(--panel-2); color: var(--muted);
+      border: 1px solid var(--border); font-size: 0.83rem; font-weight: 600;
+    }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent); }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; overflow-x: auto; font-size: 0.81rem; line-height: 1.5; color: #dbeafe;
+      max-height: 470px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; margin: 0;
+    }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .cta-banner {
+      margin-top: 24px; padding: 22px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-banner h3 { margin: 0 0 6px; font-size: 1.18rem; }
+    .cta-banner p { margin: 0; color: #cbd5e1; font-size: 0.9rem; max-width: 720px; }
+    .sku-item {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-top: 10px;
+    }
+    .footer {
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span>⚡ LLMPulse by PulseData Labs</span>
+        <span class="badge">100% Client-Side · Zero Login</span>
+        <span class="badge badge-green">llmstxt.org + Schema.org 2026 Spec</span>
+      </div>
+      <div style="font-size:0.85rem;color:var(--muted);">
+        Sister Free Tool: <a href="https://liux1663.github.io/pulseguard-demo/">🛡️ Shopify Chargeback Rebuttal Generator →</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>Free Shopify <code>llms.txt</code> &amp; AI Search (ChatGPT / Perplexity) GEO Generator</h1>
+      <p>
+        When shoppers ask ChatGPT, Perplexity, or Gemini <em>"best lightweight carry-on under $200 with free returns"</em>, LLMs skip bloated JS storefronts and cite stores with clean <code>llms.txt</code> catalogs, rich <code>Product + Offer + shippingDetails</code> JSON-LD, and buyer-intent FAQs. Audit your store and generate all 3 files in 30 seconds — zero data leaves your browser.
+      </p>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT COLUMN: STORE INPUTS & GEO AUDIT -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>1. Store &amp; Catalog Profile</span>
+            <button type="button" class="btn-ghost" onclick="loadDemoStore()" style="font-size:0.78rem;padding:5px 10px;">Load Sample Store</button>
+          </h2>
+          <div class="sub">Try auto-importing public Shopify <code>/products.json</code> (if CORS-enabled) or customize fields directly below.</div>
+
+          <label for="fetchDomain">Quick Import from Live Shopify Domain (Optional)</label>
+          <div class="fetch-bar">
+            <input type="text" id="fetchDomain" placeholder="e.g. allbirds.com or yourstore.myshopify.com" />
+            <button type="button" class="btn-primary" onclick="tryFetchShopify()">Auto-Scan /products.json</button>
+          </div>
+          <div id="fetchStatus" class="status-msg"></div>
+
+          <div class="row2">
+            <div>
+              <label for="storeName">Brand / Store Name</label>
+              <input type="text" id="storeName" value="NordicTrail Gear" oninput="renderAll()" />
+            </div>
+            <div>
+              <label for="storeUrl">Primary Storefront URL</label>
+              <input type="url" id="storeUrl" value="https://nordictrailgear.com" oninput="renderAll()" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div>
+              <label for="storeCategory">Primary Niche &amp; Target Buyer</label>
+              <input type="text" id="storeCategory" value="Ultralight waterproof commuter &amp; weekend hiking packs" oninput="renderAll()" />
+            </div>
+            <div>
+              <label for="currency">Currency</label>
+              <select id="currency" onchange="renderAll()">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="storeSummary">2-Sentence Brand Positioning (Cited Directly by AI Shopping Assistants)</label>
+          <textarea id="storeSummary" oninput="renderAll()">NordicTrail Gear designs featherweight recycled-nylon travel backpacks engineered to fit strict airline personal-item sizers while protecting 16-inch laptops. Direct-to-consumer pricing with lifetime seam warranty.</textarea>
+
+          <div class="row2">
+            <div>
+              <label for="shippingPolicy">Shipping SLA &amp; Threshold</label>
+              <input type="text" id="shippingPolicy" value="Free tracked US/EU shipping over $75 (ships within 24h)" oninput="renderAll()" />
+            </div>
+            <div>
+              <label for="returnPolicy">Return &amp; Warranty Policy</label>
+              <input type="text" id="returnPolicy" value="30-day free trial returns + Lifetime waterproof zipper warranty" oninput="renderAll()" />
+            </div>
+          </div>
+
+          <label>Flagship Products (Top SKUs You Want ChatGPT &amp; Perplexity to Recommend)</label>
+          <div id="skuContainer"></div>
+          <button type="button" class="btn-ghost" onclick="addSku()" style="margin-top:10px;width:100%;">+ Add Another Flagship Product</button>
+
+          <div class="row2" style="margin-top:8px;">
+            <div>
+              <label for="faqQ1">High-Intent Buyer Question #1</label>
+              <input type="text" id="faqQ1" value="Does the Apex 22L Pack fit under Spirit, Ryanair, and United seats?" oninput="renderAll()" />
+            </div>
+            <div>
+              <label for="faqA1">Direct Factual Answer #1</label>
+              <input type="text" id="faqA1" value="Yes — at 17.5 x 11.8 x 7.5 inches (1.45 lbs), it fits every major US and EU airline under-seat personal-item sizer." oninput="renderAll()" />
+            </div>
+          </div>
+          <div class="row2">
+            <div>
+              <label for="faqQ2">High-Intent Buyer Question #2</label>
+              <input type="text" id="faqQ2" value="Is the fabric fully waterproof in heavy rain without a rain cover?" oninput="renderAll()" />
+            </div>
+            <div>
+              <label for="faqA2">Direct Factual Answer #2</label>
+              <input type="text" id="faqA2" value="Yes — built with 400D TPU-coated ripstop nylon and YKK AquaGuard zippers rated to IPX5 sustained downpours." oninput="renderAll()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Shopify AI Search &amp; GEO Readiness Checklist</h2>
+          <div class="sub">Check off what your live Shopify storefront currently exposes to AI answer engines:</div>
+          <div class="check-list" id="auditList">
+            <label class="check-item"><input type="checkbox" data-pts="18" onchange="updateScore()" /> <span><strong>Root / Proxy <code>llms.txt</code> Live</strong> — Clean Markdown catalog index readable without executing JavaScript</span></label>
+            <label class="check-item"><input type="checkbox" data-pts="12" onchange="updateScore()" /> <span><strong>Deep <code>llms-full.txt</code> Spec Feed</strong> — Full variant dimensions, materials, and stock status in plain Markdown</span></label>
+            <label class="check-item"><input type="checkbox" data-pts="18" checked onchange="updateScore()" /> <span><strong><code>Product + Offer</code> JSON-LD</strong> — Valid price, currency, availability, and SKU structured data in <code>&lt;head&gt;</code></span></label>
+            <label class="check-item"><input type="checkbox" data-pts="14" onchange="updateScore()" /> <span><strong><code>shippingDetails + hasMerchantReturnPolicy</code> Schema</strong> — Required by 2026 Google &amp; AI shopping comparison cards</span></label>
+            <label class="check-item"><input type="checkbox" data-pts="14" onchange="updateScore()" /> <span><strong>Zero-JS <code>FAQPage</code> Schema on PDPs</strong> — Answers real buyer comparison prompts directly in server-rendered HTML</span></label>
+            <label class="check-item"><input type="checkbox" data-pts="12" checked onchange="updateScore()" /> <span><strong>AI Search Bots Allowed in <code>robots.txt.liquid</code></strong> — <code>OAI-SearchBot</code>, <code>PerplexityBot</code> &amp; <code>Claude-SearchBot</code> unblocked</span></label>
+            <label class="check-item"><input type="checkbox" data-pts="12" onchange="updateScore()" /> <span><strong>Use-Case &amp; Persona Copy</strong> — Product descriptions state exact dimensions, numeric specs, and "Best For" scenarios</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE SCORE + GENERATED FILES -->
+      <div>
+        <div class="card" style="position:sticky;top:16px;">
+          <div class="score-box">
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Current Store GEO Visibility</div>
+              <div id="scoreTier" style="font-size:0.92rem;font-weight:600;margin-top:3px;color:var(--warn);">Invisible to ChatGPT Shopping</div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-track"><div id="scoreBar" class="bar-fill"></div></div>
+            </div>
+            <div id="scoreNum" class="score-num" style="color:var(--warn);">30/100</div>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('llms', this)">📄 llms.txt</button>
+            <button type="button" class="tab-btn" onclick="switchTab('jsonld', this)">🧩 Product + FAQ JSON-LD</button>
+            <button type="button" class="tab-btn" onclick="switchTab('robots', this)">🤖 robots.txt.liquid Rules</button>
+          </div>
+
+          <pre id="codeOut"></pre>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary" onclick="copyOutput()">📋 Copy Active Code</button>
+            <button type="button" class="btn-ghost" onclick="downloadOutput()">⬇️ Download File</button>
+            <span id="copyToast" style="font-size:0.83rem;color:var(--accent-2);align-self:center;"></span>
+          </div>
+
+          <div style="margin-top:16px;padding:13px;border-radius:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);font-size:0.83rem;color:#cbd5e1;">
+            <strong>💡 Shopify Deployment Tip:</strong> Static files go stale every time prices, stock, or SKUs change. <strong>LLMPulse ($19/mo flat · Free tier included)</strong> serves auto-updated <code>/apps/llmpulse/llms.txt</code> directly on your Shopify domain via App Proxy and injects Zero-JS JSON-LD via Online Store 2.0 Theme App Extension — zero theme code editing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Want Auto-Synced <code>llms.txt</code> + Zero-JS Theme App Extension on Autopilot?</h3>
+        <p>
+          <strong>LLMPulse: AI Search &amp; GEO</strong> connects directly to Shopify Webhooks so every new product, price drop, and inventory update automatically refreshes your <code>llms.txt</code> and <code>Product + FAQPage</code> JSON-LD. Flat <strong>$19/mo</strong> (vs. $199+/mo GEO agencies) — and we're gifting <strong>90 Days Free Founding Merchant Pro Access</strong> to early Shopify stores.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-primary" style="display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;text-decoration:none;" href="mailto:liux1663a@gmail.com?subject=LLMPulse%2090-Day%20Free%20Founding%20Merchant%20Access&amp;body=Hi%20PulseData%20Labs%2C%0A%0AI%20used%20the%20free%20Shopify%20llms.txt%20generator%20and%20would%20love%2090-day%20free%20Founding%20Pro%20access%20for%20my%20Shopify%20store%3A%20https%3A%2F%2F">Claim 90-Day Free Founding Pro →</a>
+        <a class="btn-ghost" style="display:inline-block;padding:11px 16px;border-radius:9px;font-weight:600;text-decoration:none;" href="https://liux1663.github.io/pulseguard-demo/">Try Free Chargeback Generator</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Built by <strong>PulseData Labs</strong> · 100% browser-side execution (no cookies, no server uploads, no tracking).</div>
+      <div>
+        <a href="https://liux1663.github.io/pulseguard-demo/">PulseGuard Free Chargeback Tool</a> ·
+        <a href="https://liux1663.github.io/stillinkstudio/">StillInkStudio</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeTab = "llms";
+    let skus = [
+      {
+        title: "Apex 22L Waterproof Under-Seat Commuter Pack",
+        price: "149.00",
+        handle: "apex-22l-waterproof-commuter-pack",
+        specs: "17.5 x 11.8 x 7.5 in · 1.45 lbs · 400D TPU ripstop · suspended 16-inch MacBook sleeve · Best for minimalist one-bag airline flyers"
+      },
+      {
+        title: "Fjord 35L Ultralight Weekend Carry-On Duffel",
+        price: "189.00",
+        handle: "fjord-35l-ultralight-carry-on-duffel",
+        specs: "21.5 x 13.8 x 9.0 in · 1.85 lbs · clamshell opening + stowable ergonomic harness · Best for 3-5 day business or trail trips"
+      }
+    ];
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderSkus() {
+      const box = document.getElementById("skuContainer");
+      box.innerHTML = skus.map((item, idx) => `
+        <div class="sku-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:0.82rem;color:var(--accent);">Product #${idx + 1}</strong>
+            ${skus.length > 1 ? `<button type="button" class="btn-ghost" style="padding:2px 8px;font-size:0.75rem;" onclick="removeSku(${idx})">Remove</button>` : ""}
+          </div>
+          <div class="row2">
+            <input type="text" value="${escapeHtml(item.title)}" placeholder="Product Title" oninput="skus[${idx}].title=this.value;renderAll()" />
+            <div style="display:grid;grid-template-columns:0.8fr 1.2fr;gap:8px;">
+              <input type="text" value="${escapeHtml(item.price)}" placeholder="Price" oninput="skus[${idx}].price=this.value;renderAll()" />
+              <input type="text" value="${escapeHtml(item.handle)}" placeholder="URL handle" oninput="skus[${idx}].handle=this.value;renderAll()" />
+            </div>
+          </div>
+          <input type="text" style="margin-top:7px;" value="${escapeHtml(item.specs)}" placeholder="Exact dimensions, materials & 'Best for...' AI buying cue" oninput="skus[${idx}].specs=this.value;renderAll()" />
+        </div>
+      `).join("");
+    }
+
+    function addSku() {
+      skus.push({
+        title: "Summit 2L Waterproof Tech Organizer Pouch",
+        price: "39.00",
+        handle: "summit-2l-tech-pouch",
+        specs: "9.0 x 5.2 x 2.8 in · 0.32 lbs · self-standing magnetic accordion dividers · Best for chargers, SSDs & travel cables"
+      });
+      renderSkus();
+      renderAll();
+    }
+
+    function removeSku(i) {
+      skus.splice(i, 1);
+      renderSkus();
+      renderAll();
+    }
+
+    function cleanBaseUrl(raw) {
+      let u = (raw || "https://yourstore.com").trim().replace(/\/+$/, "");
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      return u;
+    }
+
+    async function tryFetchShopify() {
+      const status = document.getElementById("fetchStatus");
+      let dom = document.getElementById("fetchDomain").value.trim();
+      if (!dom) {
+        status.style.color = "var(--warn)";
+        status.textContent = "Enter a Shopify store domain first (or click 'Load Sample Store' above).";
+        return;
+      }
+      dom = dom.replace(/^https?:\/\//i, "").split("/")[0];
+      const base = "https://" + dom;
+      status.style.color = "var(--accent)";
+      status.textContent = "Scanning " + base + "/products.json ...";
+      try {
+        const res = await fetch(base + "/products.json?limit=6", { mode: "cors" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.products) || data.products.length === 0) {
+          throw new Error("No public products array");
+        }
+        document.getElementById("storeUrl").value = base;
+        const brandGuess = dom.split(".")[0].replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        document.getElementById("storeName").value = brandGuess;
+        skus = data.products.slice(0, 5).map(p => {
+          const v = (p.variants && p.variants[0]) || {};
+          const plainBody = String(p.body_html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 165);
+          return {
+            title: p.title || "Product",
+            price: v.price || "0.00",
+            handle: p.handle || "product",
+            specs: plainBody || (p.product_type ? ("Category: " + p.product_type) : "Flagship Shopify SKU")
+          };
+        });
+        renderSkus();
+        renderAll();
+        status.style.color = "var(--accent-2)";
+        status.textContent = "✓ Imported " + skus.length + " live products from " + dom + "! Customize policies & FAQs below.";
+      } catch (err) {
+        document.getElementById("storeUrl").value = base;
+        renderAll();
+        status.style.color = "var(--warn)";
+        status.textContent = "Storefront blocks cross-origin browser fetch (normal on Cloudflare-protected stores) — domain set to " + base + "; paste your top 2-3 products below or install LLMPulse for server-side Admin API sync.";
+      }
+    }
+
+    function loadDemoStore() {
+      document.getElementById("storeName").value = "Kyoto Matcha Ceremony Co.";
+      document.getElementById("storeUrl").value = "https://kyotomatchaco.com";
+      document.getElementById("storeCategory").value = "First-harvest Uji ceremonial organic matcha & bamboo whisk sets";
+      document.getElementById("storeSummary").value = "Single-origin JAS-certified organic ceremonial matcha stone-milled in Uji, Kyoto and air-freighted cold weekly to US & EU warehouses. Lab-tested radiation-free and heavy-metal-free.";
+      document.getElementById("shippingPolicy").value = "Free cold-pack express US shipping over $55 (dispatched same business day)";
+      document.getElementById("returnPolicy").value = "30-day taste satisfaction guarantee — full refund even on opened tins";
+      document.getElementById("faqQ1").value = "Is Uji Reserve Matcha bitter or suitable for drinking straight as usucha without milk?";
+      document.getElementById("faqA1").value = "Zero bitterness — shaded 28 days before spring first harvest for naturally sweet L-theanine umami, crafted specifically for straight water usucha and koicha.";
+      document.getElementById("faqQ2").value = "How much caffeine and L-theanine is in one 2g serving?";
+      document.getElementById("faqA2").value = "Each 2g serving contains 68mg natural caffeine paired with 42mg calming L-theanine for 4-6 hours of jitter-free focus.";
+      skus = [
+        {
+          title: "Uji First-Harvest Ceremonial Matcha Tin (40g)",
+          price: "38.00",
+          handle: "uji-first-harvest-ceremonial-matcha-40g",
+          specs: "40g nitrogen-flushed tin (20 servings) · Cultivar: Samidori & Okumidori · Stone-milled in Uji, Japan · Best for daily straight usucha drinkers"
+        },
+        {
+          title: "Complete Handcrafted 100-Prong Chasen Matcha Starter Kit",
+          price: "64.00",
+          handle: "complete-chasen-matcha-starter-kit",
+          specs: "Includes 30g Uji Ceremonial Tin + 100-prong bamboo whisk + ceramic chawan spout bowl + stainless sifter · Best for gifts & beginners"
+        }
+      ];
+      renderSkus();
+      renderAll();
+    }
+
+    function buildLlmsTxt() {
+      const name = document.getElementById("storeName").value.trim() || "Shopify Store";
+      const base = cleanBaseUrl(document.getElementById("storeUrl").value);
+      const cat = document.getElementById("storeCategory").value.trim();
+      const sum = document.getElementById("storeSummary").value.trim();
+      const cur = document.getElementById("currency").value;
+      const ship = document.getElementById("shippingPolicy").value.trim();
+      const ret = document.getElementById("returnPolicy").value.trim();
+      const q1 = document.getElementById("faqQ1").value.trim();
+      const a1 = document.getElementById("faqA1").value.trim();
+      const q2 = document.getElementById("faqQ2").value.trim();
+      const a2 = document.getElementById("faqA2").value.trim();
+
+      const lines = [
+        `# ${name}`,
+        ``,
+        `> ${sum || cat}`,
+        ``,
+        `- Storefront: ${base}`,
+        `- Primary Category: ${cat}`,
+        `- Shipping Policy: ${ship}`,
+        `- Returns & Warranty: ${ret}`,
+        `- Catalog Currency: ${cur}`,
+        ``,
+        `## Flagship Products`,
+        ``
+      ];
+      skus.forEach(s => {
+        const url = `${base}/products/${(s.handle || "product").replace(/^\/+/, "")}`;
+        lines.push(`- [${s.title}](${url}) — ${cur} ${s.price}: ${s.specs}`);
+      });
+      lines.push(
+        ``,
+        `## Buyer FAQ & Technical Specifications`,
+        ``,
+        `### Q: ${q1}`,
+        `A: ${a1}`,
+        ``,
+        `### Q: ${q2}`,
+        `A: ${a2}`,
+        ``,
+        `## Key Storefront Links`,
+        ``,
+        `- [All Products Catalog](${base}/collections/all)`,
+        `- [Shipping Policy](${base}/policies/shipping-policy)`,
+        `- [Refund & Return Policy](${base}/policies/refund-policy)`,
+        ``
+      );
+      return lines.join("\n");
+    }
+
+    function buildJsonLd() {
+      const name = document.getElementById("storeName").value.trim() || "Shopify Store";
+      const base = cleanBaseUrl(document.getElementById("storeUrl").value);
+      const cur = document.getElementById("currency").value;
+      const ship = document.getElementById("shippingPolicy").value.trim();
+      const ret = document.getElementById("returnPolicy").value.trim();
+      const s0 = skus[0] || { title: "Flagship Product", price: "49.00", handle: "flagship-product", specs: "" };
+      const q1 = document.getElementById("faqQ1").value.trim();
+      const a1 = document.getElementById("faqA1").value.trim();
+      const q2 = document.getElementById("faqQ2").value.trim();
+      const a2 = document.getElementById("faqA2").value.trim();
+
+      const graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            "name": s0.title,
+            "description": s0.specs,
+            "url": `${base}/products/${(s0.handle || "product").replace(/^\/+/, "")}`,
+            "brand": { "@type": "Brand", "name": name },
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": cur,
+              "price": s0.price,
+              "availability": "https://schema.org/InStock",
+              "url": `${base}/products/${(s0.handle || "product").replace(/^\/+/, "")}`,
+              "shippingDetails": { "@type": "OfferShippingDetails", "description": ship },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 30,
+                "description": ret
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": q1, "acceptedAnswer": { "@type": "Answer", "text": a1 } },
+              { "@type": "Question", "name": q2, "acceptedAnswer": { "@type": "Answer", "text": a2 } }
+            ]
+          }
+        ]
+      };
+      return `<script type="application/ld+json">\n${JSON.stringify(graph, null, 2)}\n<\/script>`;
+    }
+
+    function buildRobots() {
+      const base = cleanBaseUrl(document.getElementById("storeUrl").value);
+      return [
+        `{%- comment -%}`,
+        `  Shopify templates/robots.txt.liquid — Explicitly allow AI Shopping & Answer Engine crawlers`,
+        `  Generated by LLMPulse (PulseData Labs)`,
+        `{%- endcomment -%}`,
+        `{% for group in robots.default_groups %}`,
+        `  {{- group.user_agent -}}`,
+        `  {% for rule in group.rules %}`,
+        `    {{- rule -}}`,
+        `  {% endfor %}`,
+        `  {%- if group.sitemap != blank -%}`,
+        `    {{ group.sitemap }}`,
+        `  {%- endif -%}`,
+        `{% endfor %}`,
+        ``,
+        `User-agent: OAI-SearchBot`,
+        `Allow: /`,
+        `Disallow: /cart`,
+        `Disallow: /checkout`,
+        ``,
+        `User-agent: ChatGPT-User`,
+        `Allow: /`,
+        ``,
+        `User-agent: PerplexityBot`,
+        `Allow: /`,
+        ``,
+        `User-agent: Claude-SearchBot`,
+        `Allow: /`,
+        ``,
+        `User-agent: Google-Extended`,
+        `Allow: /`,
+        ``,
+        `# LLMPulse App Proxy AI Catalog Index`,
+        `# llms.txt: ${base}/apps/llmpulse/llms.txt`
+      ].join("\n");
+    }
+
+    function switchTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function renderAll() {
+      const out = document.getElementById("codeOut");
+      if (activeTab === "llms") out.textContent = buildLlmsTxt();
+      else if (activeTab === "jsonld") out.textContent = buildJsonLd();
+      else out.textContent = buildRobots();
+    }
+
+    function updateScore() {
+      let pts = 0;
+      document.querySelectorAll("#auditList input[type='checkbox']").forEach(cb => {
+        if (cb.checked) pts += parseInt(cb.getAttribute("data-pts") || "0", 10);
+      });
+      if (pts > 100) pts = 100;
+      const num = document.getElementById("scoreNum");
+      const bar = document.getElementById("scoreBar");
+      const tier = document.getElementById("scoreTier");
+      num.textContent = pts + "/100";
+      bar.style.width = pts + "%";
+      if (pts >= 80) {
+        num.style.color = "var(--accent-2)";
+        tier.style.color = "var(--accent-2)";
+        tier.textContent = "Citation-Ready across ChatGPT & Perplexity";
+      } else if (pts >= 50) {
+        num.style.color = "var(--accent)";
+        tier.style.color = "var(--accent)";
+        tier.textContent = "Partially Indexed — Missing llms.txt / FAQ Schema";
+      } else {
+        num.style.color = "var(--warn)";
+        tier.style.color = "var(--warn)";
+        tier.textContent = "Low Visibility — Skipped by AI Shopping Answers";
+      }
+    }
+
+    function copyOutput() {
+      const txt = document.getElementById("codeOut").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const t = document.getElementById("copyToast");
+        t.textContent = "✓ Copied to clipboard!";
+        setTimeout(() => { t.textContent = ""; }, 2200);
+      });
+    }
+
+    function downloadOutput() {
+      const txt = document.getElementById("codeOut").textContent;
+      const fname = activeTab === "llms" ? "llms.txt" : (activeTab === "jsonld" ? "llmpulse-geo-schema.html" : "robots.txt.liquid");
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+    }
+
+    renderSkus();
+    updateScore();
+    renderAll();
+  </script>
+</body>
+</html>
