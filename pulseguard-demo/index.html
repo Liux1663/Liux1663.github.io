@@ -256,9 +256,15 @@
     }
 
     /* Clean Bank-Ready Print CSS (Only prints the generated letter cleanly!) */
+    .suite-bar { background: #0f172a; color: #e2e8f0; font-size: 12.5px; padding: 7px 20px; border-bottom: 1px solid #1e293b; }
+    .suite-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .suite-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .suite-pill { padding: 3px 10px; border-radius: 999px; border: 1px solid #334155; color: #cbd5e1; font-weight: 600; background: rgba(255,255,255,0.04); }
+    .suite-pill:hover { border-color: #34d399; color: #fff; }
+    .suite-pill.active { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: #10b981; }
     @media print {
       body { background: #fff; }
-      .nav, .hero, .form-col, .score-box, .card-hd, .calc-grid, .faq-sec, footer, .toast { display: none !important; }
+      .suite-bar, .nav, .hero, .form-col, .score-box, .card-hd, .calc-grid, .faq-sec, footer, .toast { display: none !important; }
       .workspace { display: block; margin: 0; }
       .card { border: none; box-shadow: none; }
       .card-bd { padding: 0; }
@@ -270,6 +276,17 @@
   </style>
 </head>
 <body>
+  <div class="suite-bar">
+    <div class="suite-in">
+      <strong>🧰 PulseData Labs — Free Shopify Merchant Toolkit:</strong>
+      <div class="suite-links">
+        <a class="suite-pill" href="https://liux1663.github.io/shopify-tools/">All 3 Tools</a>
+        <a class="suite-pill active" href="https://liux1663.github.io/pulseguard-demo/">🛡️ Chargeback Rebuttal Generator</a>
+        <a class="suite-pill" href="https://liux1663.github.io/llmpulse-demo/">⚡ llms.txt &amp; AI Search GEO</a>
+        <a class="suite-pill" href="https://liux1663.github.io/reelpulse-demo/">🎬 9:16 Product Reel Maker</a>
+      </div>
+    </div>
+  </div>
   <header class="nav">
     <div class="nav-in">
       <a class="brand" href="#top"><span class="brand-dot">PG</span>PulseGuard Chargeback Tools</a>

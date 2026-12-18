@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Shopify 9:16 Product Reel Maker &amp; TikTok Ad Hook Generator — ReelPulse</title>
+  <meta name="description" content="Free 100% browser-side 1080x1920 9:16 vertical product video maker &amp; viral TikTok / Reels / Shorts hook generator for Shopify merchants. Upload any product photo and download an animated vertical ad reel in 6 seconds — zero login, zero watermark." />
+  <link rel="canonical" href="https://liux1663.github.io/reelpulse-demo/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Shopify 9:16 Product Reel Maker &amp; TikTok Ad Hook Studio — ReelPulse" />
+  <meta property="og:description" content="Turn any Shopify product image into a 1080x1920 animated 9:16 vertical reel + 5 scroll-stopping TikTok/Reels hooks right in your browser. Zero watermark, zero signup." />
+  <meta property="og:url" content="https://liux1663.github.io/reelpulse-demo/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ReelPulse Free Shopify 9:16 Product Reel & TikTok Hook Studio",
+    "url": "https://liux1663.github.io/reelpulse-demo/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@type": "Organization", "name": "PulseData Labs" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #121829;
+      --panel-2: #182036;
+      --border: #273252;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #10b981;
+      --sky: #38bdf8;
+      --code: #060911;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .suite-bar {
+      background: #050811;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      padding: 8px 16px;
+    }
+    .suite-in {
+      max-width: 1220px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .suite-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .suite-pill {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      color: #cbd5e1; background: rgba(255,255,255,0.03); font-weight: 600; text-decoration: none !important;
+    }
+    .suite-pill:hover { border-color: var(--sky); color: #fff; }
+    .suite-pill.active {
+      background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.5);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 18px 64px; }
+    .hero { margin-bottom: 24px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-green {
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border-color: rgba(16, 185, 129, 0.35);
+    }
+    .hero h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 6px 0 10px; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 850px; margin: 0; font-size: 0.98rem; }
+    .grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(18, 24, 41, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
+      margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.12rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.81rem; font-weight: 600; color: #cbd5e1; margin: 11px 0 5px; }
+    input[type="text"], select {
+      width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--code); color: var(--text); font-size: 0.9rem; font-family: inherit;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .row2, .row3 { grid-template-columns: 1fr; } }
+    .upload-zone {
+      border: 1.5px dashed #3b4b7c; border-radius: 11px; padding: 14px; text-align: center;
+      background: rgba(6, 9, 17, 0.65); cursor: pointer; transition: border-color 0.15s;
+    }
+    .upload-zone:hover { border-color: var(--accent); }
+    button {
+      cursor: pointer; border: none; border-radius: 9px; padding: 10px 15px; font-weight: 700; font-size: 0.88rem;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--sky); }
+    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .preset-btn { padding: 5px 10px; font-size: 0.77rem; border-radius: 7px; }
+    .stage-wrap {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .phone-frame {
+      width: 306px; height: 544px; border-radius: 24px; padding: 8px;
+      background: linear-gradient(160deg, #334155, #0f172a);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid #475569;
+    }
+    canvas#reelCanvas {
+      width: 100%; height: 100%; border-radius: 17px; display: block; background: #0b0f19;
+    }
+    .hook-list { display: grid; gap: 9px; margin-top: 10px; }
+    .hook-card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cta-banner {
+      margin-top: 24px; padding: 22px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(16, 185, 129, 0.13));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .cta-banner h3 { margin: 0 0 6px; font-size: 1.18rem; }
+    .cta-banner p { margin: 0; color: #cbd5e1; font-size: 0.9rem; max-width: 720px; }
+    .footer {
+      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="suite-bar">
+    <div class="suite-in">
+      <strong style="color:#e2e8f0;">🧰 PulseData Labs — Free Shopify Merchant Toolkit:</strong>
+      <div class="suite-links">
+        <a class="suite-pill" href="https://liux1663.github.io/shopify-tools/">All 3 Tools</a>
+        <a class="suite-pill" href="https://liux1663.github.io/pulseguard-demo/">🛡️ Chargeback Rebuttal Generator</a>
+        <a class="suite-pill" href="https://liux1663.github.io/llmpulse-demo/">⚡ llms.txt &amp; AI Search GEO</a>
+        <a class="suite-pill active" href="https://liux1663.github.io/reelpulse-demo/">🎬 9:16 Product Reel Maker</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge">1080×1920 HD Vertical Video</span>
+        <span class="badge badge-green">Zero Watermark · 100% Browser-Side</span>
+      </div>
+      <h1>Free Shopify <code>9:16</code> Product Reel Maker &amp; TikTok Ad Hook Studio</h1>
+      <p>
+        Drop any product photo below, pick a high-converting motion template, and export a <strong>1080×1920 vertical video reel</strong> + <strong>5 scroll-stopping TikTok / Instagram Reels / YouTube Shorts hooks</strong> right inside your browser — zero signup, zero watermark, and zero data uploaded to any server.
+      </p>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: STUDIO CONTROLS + VIRAL HOOKS -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>1. Product Photo &amp; Ad Copy</span>
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">Live 30 FPS Canvas</span>
+          </h2>
+          <div class="sub">Upload your own product photo (JPG/PNG/WebP with or without background) or test our 3 built-in showcase presets:</div>
+
+          <div class="upload-zone" onclick="document.getElementById('imgInput').click()">
+            <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)" />
+            <div style="font-weight:700;color:#fbbf24;font-size:0.92rem;">📸 Click to Select Product Photo from Computer</div>
+            <div id="fileLabel" style="font-size:0.79rem;color:var(--muted);margin-top:3px;">Currently showing: Built-in Botanical Serum Showcase</div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn-ghost preset-btn" onclick="loadPreset('serum')">✨ Luxury Skincare Preset</button>
+            <button type="button" class="btn-ghost preset-btn" onclick="loadPreset('watch')">⌚ Titanium Chrono Preset</button>
+            <button type="button" class="btn-ghost preset-btn" onclick="loadPreset('coffee')">☕ Pour-Over Kettle Preset</button>
+          </div>
+
+          <div class="row2" style="margin-top:6px;">
+            <div>
+              <label for="tplSelect">Motion Style Template</label>
+              <select id="tplSelect">
+                <option value="luxury" selected>Luxury Editorial (Gold Kinetic Frame)</option>
+                <option value="flash">TikTok Flash Drop (Discount Pop + Urgency Bar)</option>
+                <option value="japandi">Minimalist Japandi Studio (Warm Oat Card)</option>
+                <option value="cyber">Cyber Tech Launch (Neon Grid Spotlight)</option>
+              </select>
+            </div>
+            <div>
+              <label for="badgeTxt">Top Hook / Badge Pill</label>
+              <input type="text" id="badgeTxt" value="SELLING OUT FAST · 4.9★" oninput="refreshHooks()" />
+            </div>
+          </div>
+
+          <label for="prodTitle">Product Headline</label>
+          <input type="text" id="prodTitle" value=" Bakuchiol Golden Glow Overnight Serum" oninput="refreshHooks()" />
+
+          <label for="prodSub">1-Line Benefit / Scroll-Stop Hook</label>
+          <input type="text" id="prodSub" value=" glass-skin radiance in 7 nights without retinol irritation" oninput="refreshHooks()" />
+
+          <div class="row3">
+            <div>
+              <label for="salePrice">Sale / Live Price</label>
+              <input type="text" id="salePrice" value="$42" oninput="refreshHooks()" />
+            </div>
+            <div>
+              <label for="origPrice">Compare-At Price (Optional)</label>
+              <input type="text" id="origPrice" value="$68" oninput="refreshHooks()" />
+            </div>
+            <div>
+              <label for="ctaTxt">Bottom Button CTA</label>
+              <input type="text" id="ctaTxt" value="Shop Now · Free Shipping" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>2. Instant Scroll-Stopping TikTok / Reels / Shorts Hooks</span>
+            <button type="button" class="btn-ghost" style="font-size:0.76rem;padding:5px 10px;" onclick="copyAllHooks()">Copy All 5</button>
+          </h2>
+          <div class="sub">Pair your 9:16 vertical video with these 5 proven direct-response short-form ad angles:</div>
+          <div id="hookBox" class="hook-list"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE 9:16 PLAYER & VIDEO RECORDER -->
+      <div>
+        <div class="card" style="position:sticky;top:16px;">
+          <div class="stage-wrap">
+            <div style="display:flex;justify-content:space-between;width:100%;max-width:320px;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:0.9rem;">Live 9:16 Preview (1080×1920)</strong>
+              <span id="recBadge" style="font-size:0.76rem;color:var(--accent-2);font-weight:700;">● Ready</span>
+            </div>
+
+            <div class="phone-frame">
+              <canvas id="reelCanvas" width="1080" height="1920"></canvas>
+            </div>
+
+            <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px;width:100%;">
+              <button type="button" id="recordBtn" class="btn-gold" onclick="exportSixSecVideo()">🎬 Export 6s 1080p Video</button>
+              <button type="button" class="btn-ghost" onclick="exportPosterPng()">🖼️ Save 1080p Story PNG</button>
+            </div>
+            <div id="exportHint" style="font-size:0.79rem;color:var(--muted);margin-top:8px;text-align:center;max-width:340px;">
+              Renders a crisp 6-second 1080×1920 30fps loop directly on your device (zero watermark).
+            </div>
+          </div>
+
+          <div style="margin-top:16px;padding:13px;border-radius:10px;background:rgba(245,158,11,0.09);border:1px solid rgba(245,158,11,0.3);font-size:0.83rem;color:#e2e8f0;">
+            <strong>🚀 Manage 20+ Shopify SKUs?</strong> <strong>ReelPulse: AI Product Reels</strong> syncs your entire Shopify catalog in 1 click, batch-renders H.264 MP4 reels, and publishes directly to your Shopify Product Media gallery via GraphQL <code>productCreateMedia</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Automate Your Entire Shopify Catalog + Bespoke Cinematic AI Commercials</h3>
+        <p>
+          <strong>ReelPulse ($0 Free / $29/mo Growth / $79/mo Pro Studio)</strong> eliminates manual image downloading and video editing — or upgrades your flagship SKU to photorealistic macro AI motion &amp; native ASMR sound design. Early Shopify merchants get <strong>90 Days Free Growth Plan Access</strong>.
+        </p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-green" style="display:inline-block;padding:11px 18px;border-radius:9px;font-weight:800;text-decoration:none;" href="mailto:liux1663a@gmail.com?subject=ReelPulse%2090-Day%20Free%20Founding%20Merchant%20Access&amp;body=Hi%20PulseData%20Labs%2C%0A%0AI%20tested%20the%20free%209%3A16%20Product%20Reel%20Studio%20and%20would%20love%2090-day%20free%20Founding%20Growth%20access%20for%20my%20Shopify%20store%3A%20https%3A%2F%2F">Claim 90-Day Free Growth Plan →</a>
+        <a class="btn-ghost" style="display:inline-block;padding:11px 15px;border-radius:9px;font-weight:600;text-decoration:none;" href="https://liux1663.github.io/shopify-tools/">Explore All 3 Free Shopify Tools</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Built by <strong>PulseData Labs</strong> · 100% local HTML5 Canvas rendering (zero server uploads, zero watermark).</div>
+      <div>
+        <a href="https://liux1663.github.io/shopify-tools/">Shopify Merchant Toolkit</a> ·
+        <a href="https://liux1663.github.io/pulseguard-demo/">Chargeback Generator</a> ·
+        <a href="https://liux1663.github.io/llmpulse-demo/">llms.txt Generator</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("reelCanvas");
+    const ctx = canvas.getContext("2d");
+    let productImg = null;
+    let loopStart = performance.now();
+    const LOOP_MS = 6000;
+
+    function buildProceduralProduct(kind) {
+      const off = document.createElement("canvas");
+      off.width = 860;
+      off.height = 860;
+      const g = off.getContext("2d");
+
+      if (kind === "serum") {
+        const bg = g.createRadialGradient(430, 400, 50, 430, 430, 410);
+        bg.addColorStop(0, "#3b2814");
+        bg.addColorStop(1, "#120d08");
+        g.fillStyle = bg;
+        g.beginPath(); g.roundRect(40, 40, 780, 780, 56); g.fill();
+        // Glowing golden halo
+        const halo = g.createRadialGradient(430, 470, 20, 430, 470, 260);
+        halo.addColorStop(0, "rgba(251, 191, 36, 0.55)");
+        halo.addColorStop(1, "rgba(251, 191, 36, 0)");
+        g.fillStyle = halo; g.fillRect(40, 40, 780, 780);
+        // Amber glass bottle
+        const bottleGrad = g.createLinearGradient(310, 320, 550, 700);
+        bottleGrad.addColorStop(0, "#f59e0b");
+        bottleGrad.addColorStop(0.5, "#b45309");
+        bottleGrad.addColorStop(1, "#78350f");
+        g.fillStyle = bottleGrad;
+        g.beginPath(); g.roundRect(315, 340, 230, 350, 44); g.fill();
+        // Cream label
+        g.fillStyle = "#fef3c7";
+        g.beginPath(); g.roundRect(338, 430, 184, 190, 14); g.fill();
+        g.fillStyle = "#451a03";
+        g.font = "700 24px Georgia, serif"; g.textAlign = "center";
+        g.fillText("GOLDEN", 430, 492);
+        g.fillText("BAKUCHIOL", 430, 524);
+        g.font = "500 17px sans-serif";
+        g.fillText("OVERNIGHT SERUM", 430, 564);
+        g.fillText("30 ML / 1.0 FL OZ", 430, 595);
+        // Gold collar + dropper bulb
+        g.fillStyle = "#fcd34d";
+        g.beginPath(); g.roundRect(378, 282, 104, 58, 10); g.fill();
+        g.fillStyle = "#1c1917";
+        g.beginPath(); g.roundRect(398, 185, 64, 102, 30); g.fill();
+      } else if (kind === "watch") {
+        const bg = g.createRadialGradient(430, 420, 40, 430, 430, 410);
+        bg.addColorStop(0, "#1e293b");
+        bg.addColorStop(1, "#090d16");
+        g.fillStyle = bg;
+        g.beginPath(); g.roundRect(40, 40, 780, 780, 56); g.fill();
+        // Strap
+        g.fillStyle = "#334155";
+        g.beginPath(); g.roundRect(365, 130, 130, 600, 22); g.fill();
+        // Titanium bezel
+        g.fillStyle = "#94a3b8";
+        g.beginPath(); g.arc(430, 430, 185, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#0f172a";
+        g.beginPath(); g.arc(430, 430, 154, 0, Math.PI * 2); g.fill();
+        // Hour ticks & hands
+        g.strokeStyle = "#38bdf8"; g.lineWidth = 6;
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6;
+          g.beginPath();
+          g.moveTo(430 + Math.cos(a) * 126, 430 + Math.sin(a) * 126);
+          g.lineTo(430 + Math.cos(a) * 142, 430 + Math.sin(a) * 142);
+          g.stroke();
+        }
+        g.strokeStyle = "#f8fafc"; g.lineWidth = 8;
+        g.beginPath(); g.moveTo(430, 430); g.lineTo(375, 360); g.stroke();
+        g.strokeStyle = "#f59e0b"; g.lineWidth = 6;
+        g.beginPath(); g.moveTo(430, 430); g.lineTo(525, 372); g.stroke();
+      } else {
+        const bg = g.createRadialGradient(430, 420, 40, 430, 430, 410);
+        bg.addColorStop(0, "#e7e5e4");
+        bg.addColorStop(1, "#a8a29e");
+        g.fillStyle = bg;
+        g.beginPath(); g.roundRect(40, 40, 780, 780, 56); g.fill();
+        // Matte black pour-over kettle silhouette
+        g.fillStyle = "#1c1917";
+        g.beginPath();
+        g.moveTo(310, 610); g.lineTo(540, 610); g.lineTo(505, 340); g.lineTo(345, 340);
+        g.closePath(); g.fill();
+        g.fillStyle = "#78350f";
+        g.beginPath(); g.roundRect(380, 302, 90, 32, 12); g.fill();
+        // Gooseneck spout & handle
+        g.strokeStyle = "#1c1917"; g.lineWidth = 22; g.lineCap = "round";
+        g.beginPath(); g.moveTo(325, 550); g.bezierCurveTo(215, 530, 235, 350, 185, 335); g.stroke();
+        g.beginPath(); g.moveTo(515, 385); g.bezierCurveTo(635, 390, 630, 550, 530, 560); g.stroke();
+      }
+      const img = new Image();
+      img.src = off.toDataURL("image/png");
+      return img;
+    }
+
+    function loadPreset(kind) {
+      productImg = buildProceduralProduct(kind);
+      if (kind === "serum") {
+        document.getElementById("tplSelect").value = "luxury";
+        document.getElementById("badgeTxt").value = "SELLING OUT FAST · 4.9★";
+        document.getElementById("prodTitle").value = "Bakuchiol Golden Glow Overnight Serum";
+        document.getElementById("prodSub").value = "Glass-skin radiance in 7 nights without retinol irritation";
+        document.getElementById("salePrice").value = "$42";
+        document.getElementById("origPrice").value = "$68";
+        document.getElementById("fileLabel").textContent = "Currently showing: Luxury Skincare Preset";
+      } else if (kind === "watch") {
+        document.getElementById("tplSelect").value = "cyber";
+        document.getElementById("badgeTxt").value = "GRADE-5 TITANIUM · 200M";
+        document.getElementById("prodTitle").value = "AeroChrono Field Titanium Automatic";
+        document.getElementById("prodSub").value = "Sapphire crystal + 72-hour Swiss automatic reserve at 54 grams";
+        document.getElementById("salePrice").value = "$279";
+        document.getElementById("origPrice").value = "$390";
+        document.getElementById("fileLabel").textContent = "Currently showing: Titanium Chrono Preset";
+      } else {
+        document.getElementById("tplSelect").value = "japandi";
+        document.getElementById("badgeTxt").value = "BARISTA PRECISION · 1°C PID";
+        document.getElementById("prodTitle").value = "Kyoto Matte Gooseneck Pour-Over Kettle";
+        document.getElementById("prodSub").value = "Balanced Walnut grip & laminar flow spout for cafe-grade extraction";
+        document.getElementById("salePrice").value = "$118";
+        document.getElementById("origPrice").value = "$155";
+        document.getElementById("fileLabel").textContent = "Currently showing: Pour-Over Kettle Preset";
+      }
+      loopStart = performance.now();
+      refreshHooks();
+    }
+
+    function handleFileUpload(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const im = new Image();
+        im.onload = () => {
+          productImg = im;
+          loopStart = performance.now();
+          document.getElementById("fileLabel").textContent = "Uploaded: " + f.name;
+        };
+        im.src = e.target.result;
+      };
+      reader.readAsDataURL(f);
+    }
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+      const words = String(text || "").trim().split(/\s+/);
+      let line = "";
+      let lines = [];
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (context.measureText(testLine).width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + " ";
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      lines = lines.slice(0, maxLines || 3);
+      lines.forEach((l, i) => context.fillText(l, x, y + i * lineHeight));
+      return lines.length;
+    }
+
+    function easeOutCubic(x) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); }
+
+    function drawFrame(now) {
+      const elapsed = (now - loopStart) % LOOP_MS;
+      const t = elapsed / LOOP_MS; // 0..1
+      const tpl = document.getElementById("tplSelect").value;
+      const badge = document.getElementById("badgeTxt").value.trim();
+      const title = document.getElementById("prodTitle").value.trim();
+      const sub = document.getElementById("prodSub").value.trim();
+      const price = document.getElementById("salePrice").value.trim();
+      const orig = document.getElementById("origPrice").value.trim();
+      const cta = document.getElementById("ctaTxt").value.trim();
+
+      const W = 1080, H = 1920;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Background by template
+      let accent = "#f59e0b", fg = "#f8fafc", subFg = "#cbd5e1", cardBg = "rgba(15,23,42,0.78)";
+      if (tpl === "luxury") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#16110c");
+        g.addColorStop(0.5, "#0b0d14");
+        g.addColorStop(1, "#1f160c");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        accent = "#fbbf24";
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.28)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(46, 46, W - 92, H - 92);
+      } else if (tpl === "flash") {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#2e0814");
+        g.addColorStop(0.55, "#0f172a");
+        g.addColorStop(1, "#060913");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        accent = "#fb7185";
+      } else if (tpl === "japandi") {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#f5f0e6");
+        g.addColorStop(1, "#e5dec9");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        accent = "#1c1917"; fg = "#1c1917"; subFg = "#57534e"; cardBg = "rgba(255,255,255,0.88)";
+      } else {
+        ctx.fillStyle = "#050914"; ctx.fillRect(0, 0, W, H);
+        accent = "#38bdf8";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.11)"; ctx.lineWidth = 2;
+        const shift = (t * 90) % 90;
+        for (let y = shift; y < H; y += 90) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        for (let x = 0; x < W; x += 90) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+      }
+
+      // 2. Top animated badge pill
+      const bEase = easeOutCubic(elapsed / 550);
+      if (badge) {
+        ctx.save();
+        ctx.globalAlpha = bEase;
+        ctx.font = "800 34px -apple-system, Segoe UI, sans-serif";
+        const bw = Math.min(920, ctx.measureText(badge).width + 88);
+        const bx = (W - bw) / 2;
+        const by = 128 - (1 - bEase) * 35;
+        ctx.fillStyle = tpl === "japandi" ? "#1c1917" : accent;
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, 74, 37); ctx.fill();
+        ctx.fillStyle = tpl === "japandi" ? "#fafaf9" : "#090d16";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(badge, W / 2, by + 38);
+        ctx.restore();
+      }
+
+      // 3. Product Hero Image with Ken Burns smooth zoom + float + light sheen
+      if (productImg && productImg.complete) {
+        const zoom = 1.0 + 0.085 * Math.sin(t * Math.PI);
+        const floatY = Math.sin(t * Math.PI * 2) * 14;
+        const boxSize = 790;
+        const cx = W / 2, cy = 670 + floatY;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = 55;
+        ctx.shadowOffsetY = 24;
+        ctx.beginPath();
+        ctx.roundRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize, 48);
+        ctx.clip();
+
+        // Cover-fit image
+        const iw = productImg.naturalWidth || productImg.width || 800;
+        const ih = productImg.naturalHeight || productImg.height || 800;
+        const scale = Math.max(boxSize / iw, boxSize / ih) * zoom;
+        const dw = iw * scale, dh = ih * scale;
+        ctx.drawImage(productImg, cx - dw / 2, cy - dh / 2, dw, dh);
+
+        // Specular diagonal sheen sweep across product between 0.2s and 1.8s
+        const sweep = (t * 2.2) - 0.3;
+        if (sweep > -0.4 && sweep < 1.4) {
+          const sx = (cx - boxSize / 2) + sweep * (boxSize + 260);
+          const sg = ctx.createLinearGradient(sx - 120, cy - 300, sx + 120, cy + 300);
+          sg.addColorStop(0, "rgba(255,255,255,0)");
+          sg.addColorStop(0.5, "rgba(255,255,255,0.22)");
+          sg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = sg;
+          ctx.fillRect(cx - boxSize / 2, cy - boxSize / 2, boxSize, boxSize);
+        }
+        ctx.restore();
+      }
+
+      // 4. Lower Editorial Info Card (y=1135..1770)
+      const cEase = easeOutCubic((elapsed - 180) / 650);
+      ctx.save();
+      ctx.globalAlpha = cEase;
+      const cardY = 1130 + (1 - cEase) * 45;
+      ctx.fillStyle = cardBg;
+      ctx.beginPath(); ctx.roundRect(72, cardY, W - 144, 625, 40); ctx.fill();
+      ctx.strokeStyle = tpl === "japandi" ? "rgba(28,25,23,0.12)" : "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Title
+      ctx.fillStyle = fg;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.font = tpl === "luxury" ? "700 56px Georgia, serif" : "800 54px -apple-system, Segoe UI, sans-serif";
+      const usedLines = wrapText(ctx, title, W / 2, cardY + 46, W - 240, 66, 2);
+
+      // Benefit subtitle
+      const subY = cardY + 56 + usedLines * 66;
+      ctx.fillStyle = subFg;
+      ctx.font = "500 35px -apple-system, Segoe UI, sans-serif";
+      wrapText(ctx, sub, W / 2, subY, W - 250, 46, 2);
+
+      // Price Row
+      const priceY = cardY + 345;
+      ctx.textBaseline = "middle";
+      if (orig) {
+        ctx.font = "600 44px -apple-system, sans-serif";
+        const origW = ctx.measureText(orig).width;
+        ctx.font = "900 76px -apple-system, sans-serif";
+        const saleW = ctx.measureText(price).width;
+        const totalW = saleW + origW + 34;
+        const startX = (W - totalW) / 2;
+
+        ctx.fillStyle = tpl === "japandi" ? "#1c1917" : accent;
+        ctx.textAlign = "left";
+        ctx.fillText(price, startX, priceY);
+
+        ctx.font = "600 44px -apple-system, sans-serif";
+        ctx.fillStyle = subFg;
+        const ox = startX + saleW + 30;
+        ctx.fillText(orig, ox, priceY + 4);
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(ox - 4, priceY + 4); ctx.lineTo(ox + origW + 4, priceY + 4); ctx.stroke();
+      } else {
+        ctx.font = "900 76px -apple-system, sans-serif";
+        ctx.fillStyle = tpl === "japandi" ? "#1c1917" : accent;
+        ctx.textAlign = "center";
+        ctx.fillText(price, W / 2, priceY);
+      }
+
+      // Pulsing Bottom CTA Button
+      const pulse = 1 + 0.025 * Math.sin(t * Math.PI * 6);
+      ctx.save();
+      ctx.translate(W / 2, cardY + 505);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = tpl === "japandi" ? "#1c1917" : accent;
+      ctx.beginPath(); ctx.roundRect(-360, -54, 720, 108, 54); ctx.fill();
+      ctx.fillStyle = tpl === "japandi" ? "#fafaf9" : "#090d16";
+      ctx.font = "800 40px -apple-system, Segoe UI, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(cta || "Shop Now", 0, 2);
+      ctx.restore();
+
+      ctx.restore();
+
+      // Progress bar along very bottom edge
+      ctx.fillStyle = tpl === "japandi" ? "#1c1917" : accent;
+      ctx.fillRect(0, H - 12, W * t, 12);
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    function buildHooksList() {
+      const title = document.getElementById("prodTitle").value.trim() || "this product";
+      const sub = document.getElementById("prodSub").value.trim() || "upgrading your daily routine";
+      const price = document.getElementById("salePrice").value.trim() || "$39";
+      const orig = document.getElementById("origPrice").value.trim();
+      const deal = orig ? `currently ${price} (down from ${orig})` : `just ${price}`;
+      return [
+        `POV: You finally stopped wasting money on overhyped alternatives and switched to ${title} (${sub.toLowerCase()}).`,
+        `3 reasons ${title} keeps selling out every restock — #1: ${sub} (${deal}).`,
+        `Unpopular opinion: You don't need a $200 routine when ${title} delivers ${sub.toLowerCase()} for ${price}.`,
+        `Wait for the close-up 👀 Here's why 4,000+ shoppers rated ${title} 4.9★ (${deal} + free shipping today).`,
+        `Testing ${title} so you don't have to: ${sub} — link in bio while it's ${deal}!`
+      ];
+    }
+
+    function refreshHooks() {
+      const hooks = buildHooksList();
+      const box = document.getElementById("hookBox");
+      box.innerHTML = hooks.map((h, i) => `
+        <div class="hook-card">
+          <span><strong style="color:#fbbf24;">#${i + 1}</strong> ${h.replace(/</g, "&lt;")}</span>
+          <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:0.76rem;white-space:nowrap;" onclick="copyOneHook(${i}, this)">Copy</button>
+        </div>
+      `).join("");
+    }
+
+    function copyOneHook(idx, btn) {
+      const hooks = buildHooksList();
+      navigator.clipboard.writeText(hooks[idx] || "").then(() => {
+        const old = btn.textContent;
+        btn.textContent = "✓ Copied";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    }
+
+    function copyAllHooks() {
+      navigator.clipboard.writeText(buildHooksList().join("\n\n"));
+    }
+
+    function exportPosterPng() {
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "shopify-9x16-product-story-1080x1920.png";
+      a.click();
+    }
+
+    function exportSixSecVideo() {
+      const btn = document.getElementById("recordBtn");
+      const badge = document.getElementById("recBadge");
+      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+        alert("Your browser does not support HTML5 Canvas MediaRecorder. Please use Chrome, Edge, or Firefox.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "⏺ Recording 6s HD Reel...";
+      badge.style.color = "#fb7185";
+      badge.textContent = "● Recording (6s)...";
+      loopStart = performance.now();
+
+      const stream = canvas.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported("video/mp4;codecs=avc1")
+        ? "video/mp4;codecs=avc1"
+        : (MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm");
+      const ext = mime.indexOf("mp4") !== -1 ? "mp4" : "webm";
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `shopify-product-reel-1080x1920.${ext}`;
+        a.click();
+        btn.disabled = false;
+        btn.textContent = "🎬 Export 6s 1080p Video";
+        badge.style.color = "var(--accent-2)";
+        badge.textContent = "✓ Downloaded!";
+      };
+      rec.start();
+      setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, LOOP_MS);
+    }
+
+    loadPreset("serum");
+    requestAnimationFrame(drawFrame);
+  </script>
+</body>
+</html>

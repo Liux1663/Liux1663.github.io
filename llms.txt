@@ -1,0 +1,12 @@
+﻿# PulseData Labs & StillInkStudio
+
+> Privacy-first, zero-commission Shopify merchant utilities (PulseGuard, LLMPulse, ReelPulse) and minimalist Japandi 2027 digital & print stationery.
+
+## Free 100% Client-Side Shopify Merchant Tools (Zero Login)
+- [Free Shopify Merchant Toolkit Hub](https://liux1663.github.io/shopify-tools/): Complete suite of 3 free browser-side utilities for Shopify stores.
+- [PulseGuard Free Shopify Chargeback Rebuttal Letter & Visa CE 3.0 Checklist Generator](https://liux1663.github.io/pulseguard-demo/): Format bank-ready Visa 10.4, 13.1, 13.3, Mastercard 4837, Amex F29 & Shopify Payments dispute letters with 0-100 evidence strength scoring and flat /mo vs 25% fee ROI calculator.
+- [LLMPulse Free Shopify llms.txt & ChatGPT / Perplexity GEO Readiness Generator](https://liux1663.github.io/llmpulse-demo/): Audit Shopify AI Search visibility and export llms.txt, Schema.org Product + FAQPage JSON-LD, and robots.txt.liquid rules.
+- [ReelPulse Free Shopify 9:16 Product Reel Maker & TikTok Ad Hook Studio](https://liux1663.github.io/reelpulse-demo/): Render 1080x1920 30fps vertical product video reels + 5 scroll-stopping TikTok/Reels/Shorts hooks locally in HTML5 Canvas with zero watermark.
+
+## Digital Stationery & Micro-World Creator Kits
+- [StillInkStudio Official Site — 2027 Hyperlinked GoodNotes Planner & Printable Calendars](https://liux1663.github.io/stillinkstudio/)
