@@ -215,16 +215,20 @@
     }
     .map-status {
       position: absolute;
-      bottom: 12px;
+      bottom: 34px;
       left: 12px;
       z-index: 10;
       font-family: var(--mono);
       font-size: 11px;
-      background: rgba(11, 18, 33, 0.85);
+      background: rgba(11, 18, 33, 0.88);
       border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 7px;
       color: #cbd5e1;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* Right Inspector: Preview + COG Assets + Generated Python Pipeline */
@@ -402,8 +406,8 @@
     <main class="map-wrap">
       <div id="map"></div>
       <div class="map-overlay-bar">
-        <button class="btn active" data-style="dark">Dark Basemap</button>
-        <button class="btn" data-style="satellite">Esri Satellite</button>
+        <button class="btn active" data-style="satellite">Esri Satellite</button>
+        <button class="btn" data-style="dark">Esri Dark Gray</button>
       </div>
       <div class="map-status" id="mapStatus">Endpoint: earth-search.aws.element84.com/v1/search · Collection: sentinel-2-l2a</div>
     </main>
@@ -486,13 +490,13 @@
       }
 
       const STYLES = {
-        dark: makeRasterStyle('https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png', '© CartoDB © OpenStreetMap'),
-        satellite: makeRasterStyle('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', '© Esri World Imagery')
+        satellite: makeRasterStyle('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', '© Esri World Imagery'),
+        dark: makeRasterStyle('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', '© Esri Dark Gray Canvas')
       };
 
       const map = new maplibregl.Map({
         container: 'map',
-        style: STYLES.dark,
+        style: STYLES.satellite,
         center: AOIS.central_valley.center,
         zoom: AOIS.central_valley.zoom
       });

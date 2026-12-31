@@ -377,8 +377,8 @@
         <span>03 // Basemap &amp; 3D Tools</span>
       </div>
       <div class="btn-row-3" style="margin-bottom: 8px;">
-        <button class="ctrl-btn active" data-basemap="dark">Dark</button>
-        <button class="ctrl-btn" data-basemap="satellite">Satellite</button>
+        <button class="ctrl-btn active" data-basemap="satellite">Satellite</button>
+        <button class="ctrl-btn" data-basemap="dark">Dark Gray</button>
         <button class="ctrl-btn" data-basemap="osm">OSM</button>
       </div>
       <div class="btn-row">
@@ -391,7 +391,7 @@
     </div>
   </aside>
 
-  <div class="attrib">Public Open Data: Open-Meteo API · CartoDB / Esri World Imagery / OSM · CesiumJS 1.124</div>
+  <div class="attrib">Open Data: Open-Meteo · Esri Imagery · CesiumJS 1.124</div>
 
   <div class="bottom-cta">
     <span>Slow CesiumJS app or 3D Tiles lag?</span>
@@ -408,13 +408,13 @@
       };
 
       const BASEMAPS = {
-        dark: () => new Cesium.UrlTemplateImageryProvider({
-          url: 'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-          maximumLevel: 19
-        }),
         satellite: () => new Cesium.UrlTemplateImageryProvider({
           url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
           maximumLevel: 18
+        }),
+        dark: () => new Cesium.UrlTemplateImageryProvider({
+          url: 'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+          maximumLevel: 16
         }),
         osm: () => new Cesium.UrlTemplateImageryProvider({
           url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -424,7 +424,7 @@
 
       // Initialize zero-token Cesium Viewer
       const viewer = new Cesium.Viewer('cesiumContainer', {
-        baseLayer: new Cesium.ImageryLayer(BASEMAPS.dark()),
+        baseLayer: new Cesium.ImageryLayer(BASEMAPS.satellite()),
         geocoder: false,
         homeButton: false,
         sceneModePicker: false,
