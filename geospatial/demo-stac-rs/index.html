@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo 02 — Live Sentinel-2 STAC Explorer &amp; Python COG/PostGIS Pipeline | Xin Liu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0d1424;
+      --card: #111b30;
+      --border: rgba(148, 163, 184, 0.2);
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+
+    .layout {
+      display: grid;
+      grid-template-rows: 58px 1fr;
+      grid-template-columns: 340px 1fr 410px;
+      height: 100vh;
+    }
+
+    /* Header */
+    header {
+      grid-column: 1 / -1;
+      background: rgba(11, 18, 33, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 12px;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; }
+    .back-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+    .back-link:hover { text-decoration: underline; }
+    .hdr-title { font-size: 14px; font-weight: 600; }
+    .stac-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+    .hdr-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .hdr-btn:hover { border-color: var(--accent); }
+    .hdr-btn.primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+
+    /* Left Sidebar: Search & Results */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sb-controls {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .aoi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #fff; }
+    .btn-full {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-full:hover { filter: brightness(1.08); }
+    .btn-full:disabled { opacity: 0.6; cursor: wait; }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .filter-row strong { color: var(--text); font-family: var(--mono); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .scene-list-head {
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      justify-content: space-between;
+    }
+    .scene-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scene-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .scene-item:hover { border-color: rgba(56, 189, 248, 0.55); }
+    .scene-item.selected {
+      border-color: var(--accent);
+      background: rgba(14, 165, 233, 0.14);
+    }
+    .scene-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .scene-date { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+    .cloud-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .cloud-low { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .cloud-mid { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+    .cloud-high { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .scene-id {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Map Center */
+    .map-wrap { position: relative; width: 100%; height: 100%; }
+    #map { width: 100%; height: 100%; }
+    .map-overlay-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      background: rgba(11, 18, 33, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .map-status {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 10;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(11, 18, 33, 0.85);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: #cbd5e1;
+    }
+
+    /* Right Inspector: Preview + COG Assets + Generated Python Pipeline */
+    .inspector {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .insp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .thumb-wrap {
+      width: 100%;
+      height: 175px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      position: relative;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-caption {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      background: rgba(7, 11, 20, 0.78);
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .m-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .m-k { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+    .m-v { font-family: var(--mono); font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+
+    .asset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .asset-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .asset-tag:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .idx-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    pre.code-block {
+      background: #060911;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 10.8px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 290px;
+    }
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    @media (max-width: 1120px) {
+      .layout {
+        grid-template-columns: 300px 1fr;
+        grid-template-rows: 58px 1fr 340px;
+      }
+      .inspector { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <div class="hdr-left">
+        <a href="../" class="back-link">← Portfolio</a>
+        <span class="hdr-title">Cloud-Native Sentinel-2 STAC Explorer &amp; COG / PostGIS Pipeline</span>
+        <span class="stac-pill" id="stacPill">AWS EARTH SEARCH v1 LIVE</span>
+      </div>
+      <div class="hdr-right">
+        <a href="./code/stac_cog_pipeline.py" download class="hdr-btn">Download pipeline.py</a>
+        <a href="./code/schema_postgis.sql" download class="hdr-btn">schema_postgis.sql</a>
+        <a href="../#engagements" class="hdr-btn primary">Hire for EO Pipelines →</a>
+      </div>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-controls">
+        <div class="kicker">01 // Target Commercial AOI</div>
+        <div class="aoi-grid">
+          <button class="btn active" data-aoi="central_valley">CA Central Valley</button>
+          <button class="btn" data-aoi="flevoland">Flevoland NL</button>
+          <button class="btn" data-aoi="atacama">Atacama Solar</button>
+          <button class="btn" data-aoi="rotterdam">Rotterdam Port</button>
+        </div>
+
+        <div>
+          <div class="filter-row">
+            <span>Max Cloud Cover</span>
+            <strong id="cloudLabel">≤ 15%</strong>
+          </div>
+          <input type="range" id="cloudSlider" min="5" max="60" step="5" value="15" />
+        </div>
+
+        <div class="filter-row">
+          <span>Lookback Window</span>
+          <div style="display:flex; gap:5px;">
+            <button class="btn" data-days="45">45d</button>
+            <button class="btn active" data-days="120">120d</button>
+            <button class="btn" data-days="240">240d</button>
+          </div>
+        </div>
+
+        <button id="btnSearchViewport" class="btn-full">Query Live STAC in Current Map View</button>
+      </div>
+
+      <div class="scene-list-head">
+        <span>SENTINEL-2 L2A SCENES</span>
+        <span id="sceneCount">Loading...</span>
+      </div>
+      <div id="sceneList" class="scene-list"></div>
+    </aside>
+
+    <!-- Center Map -->
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div class="map-overlay-bar">
+        <button class="btn active" data-style="dark">Dark Basemap</button>
+        <button class="btn" data-style="satellite">Esri Satellite</button>
+      </div>
+      <div class="map-status" id="mapStatus">Endpoint: earth-search.aws.element84.com/v1/search · Collection: sentinel-2-l2a</div>
+    </main>
+
+    <!-- Right Inspector -->
+    <aside class="inspector">
+      <div class="insp-card">
+        <div class="kicker">02 // Active Scene Inspection</div>
+        <div class="thumb-wrap" id="thumbWrap">
+          <span style="color:var(--muted); font-size:12px;">Select a Sentinel-2 footprint...</span>
+        </div>
+        <div class="meta-grid">
+          <div class="m-box">
+            <div class="m-k">ACQUIRED (UTC)</div>
+            <div class="m-v" id="metaDate">--</div>
+          </div>
+          <div class="m-box">
+            <div class="m-k">CLOUD COVER</div>
+            <div class="m-v" id="metaCloud">--</div>
+          </div>
+          <div class="m-box">
+            <div class="m-k">VEGETATION %</div>
+            <div class="m-v" id="metaVeg">--</div>
+          </div>
+          <div class="m-box">
+            <div class="m-k">UTM / MGRS</div>
+            <div class="m-v" id="metaMgrs">--</div>
+          </div>
+        </div>
+        <div class="kicker" style="margin-top:11px;">Direct AWS S3 COG Band Assets (HTTP Range-Read)</div>
+        <div id="assetList" class="asset-list"></div>
+      </div>
+
+      <div class="insp-card">
+        <div class="kicker">03 // Live Python COG + PostGIS Generator</div>
+        <div class="idx-tabs">
+          <button class="btn active" data-index="ndvi">NDVI (Crop)</button>
+          <button class="btn" data-index="ndwi">NDWI (Water)</button>
+          <button class="btn" data-index="nbr">NBR (Burn)</button>
+        </div>
+        <pre class="code-block" id="codeOutput"># Loading live Sentinel-2 scene bindings...</pre>
+        <div class="copy-row">
+          <span style="font-size:11px; color:var(--muted);">Zero full-scene download via GDAL /vsicurl/ window read</span>
+          <button id="btnCopyCode" class="btn active" style="padding:5px 10px;">Copy Snippet</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const STAC_API = 'https://earth-search.aws.element84.com/v1/search';
+
+      const AOIS = {
+        central_valley: { name: 'CA Central Valley (AgTech)', center: [-120.45, 36.75], zoom: 8.8 },
+        flevoland:      { name: 'Flevoland Polders, NL',      center: [5.55, 52.52],    zoom: 9.2 },
+        atacama:        { name: 'Atacama Salar, Chile',       center: [-68.32, -23.50], zoom: 8.8 },
+        rotterdam:      { name: 'Rotterdam Port, NL',         center: [4.25, 51.92],    zoom: 9.2 }
+      };
+
+      let maxCloud = 15;
+      let lookbackDays = 120;
+      let activeIndex = 'ndvi';
+      let currentFeatures = [];
+      let selectedFeature = null;
+
+      function makeRasterStyle(tileUrl, attribution) {
+        return {
+          version: 8,
+          sources: {
+            basemap: {
+              type: 'raster',
+              tiles: [tileUrl],
+              tileSize: 256,
+              attribution
+            }
+          },
+          layers: [{ id: 'basemap-layer', type: 'raster', source: 'basemap' }]
+        };
+      }
+
+      const STYLES = {
+        dark: makeRasterStyle('https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png', '© CartoDB © OpenStreetMap'),
+        satellite: makeRasterStyle('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', '© Esri World Imagery')
+      };
+
+      const map = new maplibregl.Map({
+        container: 'map',
+        style: STYLES.dark,
+        center: AOIS.central_valley.center,
+        zoom: AOIS.central_valley.zoom
+      });
+      map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+      function ensureFootprintLayers() {
+        if (!map.getSource('stac-footprints')) {
+          map.addSource('stac-footprints', {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features: currentFeatures }
+          });
+          map.addLayer({
+            id: 'stac-fill',
+            type: 'fill',
+            source: 'stac-footprints',
+            paint: {
+              'fill-color': [
+                'case',
+                ['==', ['get', '_selected'], true], '#38bdf8',
+                ['<', ['get', 'eo:cloud_cover'], 10], '#34d399',
+                '#fbbf24'
+              ],
+              'fill-opacity': [
+                'case',
+                ['==', ['get', '_selected'], true], 0.32,
+                0.10
+              ]
+            }
+          });
+          map.addLayer({
+            id: 'stac-line',
+            type: 'line',
+            source: 'stac-footprints',
+            paint: {
+              'line-color': [
+                'case',
+                ['==', ['get', '_selected'], true], '#38bdf8',
+                ['<', ['get', 'eo:cloud_cover'], 10], '#34d399',
+                '#fbbf24'
+              ],
+              'line-width': [
+                'case',
+                ['==', ['get', '_selected'], true], 3,
+                1.3
+              ]
+            }
+          });
+
+          map.on('click', 'stac-fill', (e) => {
+            if (e.features && e.features.length > 0) {
+              const id = e.features[0].properties._id;
+              const found = currentFeatures.find((f) => f.id === id);
+              if (found) selectScene(found);
+            }
+          });
+          map.on('mouseenter', 'stac-fill', () => { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', 'stac-fill', () => { map.getCanvas().style.cursor = ''; });
+        } else {
+          map.getSource('stac-footprints').setData({
+            type: 'FeatureCollection',
+            features: currentFeatures
+          });
+        }
+      }
+
+      function generatePythonSnippet(feat) {
+        if (!feat) return '# Select a Sentinel-2 scene to bind live AWS COG asset URLs.';
+        const a = feat.assets || {};
+        const redUrl = a.red?.href || a.B04?.href || 's3://sentinel-cogs/.../B04.tif';
+        const nirUrl = a.nir?.href || a.B08?.href || 's3://sentinel-cogs/.../B08.tif';
+        const greenUrl = a.green?.href || a.B03?.href || 's3://sentinel-cogs/.../B03.tif';
+        const swirUrl = a.swir22?.href || a.B12?.href || a.swir16?.href || 's3://sentinel-cogs/.../B12.tif';
+        const sclUrl = a.scl?.href || a.SCL?.href || 's3://sentinel-cogs/.../SCL.tif';
+        const bbox = (feat.bbox || [-120.6, 36.6, -120.3, 36.9]).map((n) => Number(n).toFixed(4));
+
+        const formulas = {
+          ndvi: {
+            name: 'NDVI',
+            b1Name: 'nir', b1Url: nirUrl,
+            b2Name: 'red', b2Url: redUrl,
+            expr: '(nir - red) / (nir + red + 1e-6)'
+          },
+          ndwi: {
+            name: 'NDWI',
+            b1Name: 'green', b1Url: greenUrl,
+            b2Name: 'nir',   b2Url: nirUrl,
+            expr: '(green - nir) / (green + nir + 1e-6)'
+          },
+          nbr: {
+            name: 'NBR',
+            b1Name: 'nir',    b1Url: nirUrl,
+            b2Name: 'swir22', b2Url: swirUrl,
+            expr: '(nir - swir22) / (nir + swir22 + 1e-6)'
+          }
+        }[activeIndex];
+
+        return `# Live-bound Sentinel-2 L2A Cloud-Native COG Pipeline
+# Scene: ${feat.id}
+# Cloud Cover: ${(feat.properties['eo:cloud_cover'] ?? 0).toFixed(2)}%
+import numpy as np
+import rioxarray as rxr
+from rasterio.enums import Resampling
+
+SCENE_ID = "${feat.id}"
+BBOX_WGS84 = [${bbox.join(', ')}]
+
+# 1. Stream AOI window directly from AWS COG (no full 800MB download)
+b1 = rxr.open_rasterio("${formulas.b1Url}", masked=True).rio.clip_box(*BBOX_WGS84, crs="EPSG:4326").astype("float32")
+b2 = rxr.open_rasterio("${formulas.b2Url}", masked=True).rio.clip_box(*BBOX_WGS84, crs="EPSG:4326").astype("float32")
+scl = rxr.open_rasterio("${sclUrl}").rio.clip_box(*BBOX_WGS84, crs="EPSG:4326")
+scl = scl.rio.reproject_match(b1, resampling=Resampling.nearest)
+
+# 2. Mask clouds/shadows via Sentinel-2 SCL (keep valid classes 4,5,6,7)
+valid_mask = scl.isin([4, 5, 6, 7])
+${formulas.b1Name}, ${formulas.b2Name} = b1.where(valid_mask), b2.where(valid_mask)
+
+# 3. Compute ${formulas.name} & write zonal stats to PostGIS
+idx = ${formulas.expr}
+stats = {
+    "scene_id": SCENE_ID,
+    "index": "${formulas.name}",
+    "mean": float(np.nanmean(idx.values)),
+    "p90":  float(np.nanpercentile(idx.values, 90)),
+    "valid_pct": float(valid_mask.mean().item() * 100.0)
+}
+print(stats)  # Upsert via stac_cog_pipeline.py -> PostGIS`;
+      }
+
+      function selectScene(feat) {
+        selectedFeature = feat;
+        currentFeatures.forEach((f) => {
+          f.properties._selected = (f.id === feat.id);
+        });
+        ensureFootprintLayers();
+
+        // Update sidebar selection highlight
+        document.querySelectorAll('.scene-item').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.id === feat.id);
+        });
+
+        const p = feat.properties || {};
+        const a = feat.assets || {};
+        document.getElementById('metaDate').textContent = (p.datetime || '').slice(0, 16).replace('T', ' ');
+        document.getElementById('metaCloud').textContent = `${Number(p['eo:cloud_cover'] ?? 0).toFixed(1)}%`;
+        document.getElementById('metaVeg').textContent = p['s2:vegetation_percentage'] !== undefined
+          ? `${Number(p['s2:vegetation_percentage']).toFixed(1)}%` : 'N/A';
+        const mgrs = [p['mgrs:utm_zone'], p['mgrs:latitude_band'], p['mgrs:grid_square']].filter(Boolean).join('') || 'UTM';
+        document.getElementById('metaMgrs').textContent = mgrs;
+
+        // Real Sentinel-2 Thumbnail preview
+        const thumbWrap = document.getElementById('thumbWrap');
+        const thumbUrl = a.thumbnail?.href || a.rendered_preview?.href;
+        if (thumbUrl) {
+          thumbWrap.innerHTML = `<img src="${thumbUrl}" alt="${feat.id} thumbnail" loading="lazy" /><div class="thumb-caption">${feat.id}</div>`;
+        } else {
+          thumbWrap.innerHTML = `<span style="color:var(--muted); font-size:12px;">No thumbnail available for ${feat.id}</span>`;
+        }
+
+        // Direct COG band links
+        const assetList = document.getElementById('assetList');
+        const targetKeys = [
+          ['visual', 'TCI Visual'],
+          ['red', 'B04 Red (10m)'],
+          ['nir', 'B08 NIR (10m)'],
+          ['swir16', 'B11 SWIR (20m)'],
+          ['scl', 'SCL Cloud Mask']
+        ];
+        assetList.innerHTML = targetKeys
+          .filter(([k]) => a[k] && a[k].href)
+          .map(([k, label]) => `<a class="asset-tag" href="${a[k].href}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`)
+          .join('');
+
+        document.getElementById('codeOutput').textContent = generatePythonSnippet(feat);
+      }
+
+      async function querySTAC(bbox) {
+        const btn = document.getElementById('btnSearchViewport');
+        const countEl = document.getElementById('sceneCount');
+        const statusEl = document.getElementById('mapStatus');
+        const listEl = document.getElementById('sceneList');
+
+        btn.disabled = true;
+        btn.textContent = 'Querying AWS Earth Search STAC...';
+        countEl.textContent = 'querying...';
+
+        // Use real calendar window ending today (safe even if local system clock is ahead)
+        const now = new Date();
+        // Clamp end date conservatively if clock > 2026-12-31, or query open-ended latest via sortby
+        const startDate = new Date(now.getTime() - lookbackDays * 86400 * 1000).toISOString().slice(0, 10);
+
+        const body = {
+          collections: ['sentinel-2-l2a'],
+          bbox: bbox,
+          datetime: `${startDate}T00:00:00Z/..`,
+          limit: 14,
+          query: {
+            'eo:cloud_cover': { lte: maxCloud }
+          },
+          sortby: [{ field: 'properties.datetime', direction: 'desc' }]
+        };
+
+        try {
+          const t0 = performance.now();
+          const res = await fetch(STAC_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (!res.ok) throw new Error('STAC HTTP ' + res.status);
+          const data = await res.json();
+          const ms = Math.round(performance.now() - t0);
+
+          const rawFeatures = data.features || [];
+          currentFeatures = rawFeatures.map((f) => ({
+            ...f,
+            properties: { ...f.properties, _id: f.id, _selected: false }
+          }));
+
+          countEl.textContent = `${currentFeatures.length} scenes (${ms} ms)`;
+          statusEl.textContent = `STAC 200 OK (${ms} ms) · BBOX [${bbox.map((v) => v.toFixed(2)).join(', ')}] · Cloud ≤ ${maxCloud}%`;
+          document.getElementById('stacPill').textContent = `STAC LIVE · ${currentFeatures.length} SCENES`;
+
+          if (currentFeatures.length === 0) {
+            listEl.innerHTML = `<div style="padding:14px; font-size:12px; color:var(--muted);">No Sentinel-2 scenes matched cloud cover ≤ ${maxCloud}% in this viewport. Try increasing max cloud cover or zooming out slightly.</div>`;
+            ensureFootprintLayers();
+            return;
+          }
+
+          listEl.innerHTML = currentFeatures.map((f) => {
+            const cc = Number(f.properties['eo:cloud_cover'] ?? 0);
+            const cls = cc < 10 ? 'cloud-low' : cc < 25 ? 'cloud-mid' : 'cloud-high';
+            const dt = (f.properties.datetime || '').slice(0, 10);
+            return `
+              <div class="scene-item" data-id="${f.id}">
+                <div class="scene-top">
+                  <span class="scene-date">${dt}</span>
+                  <span class="cloud-badge ${cls}">Cloud ${cc.toFixed(1)}%</span>
+                </div>
+                <div class="scene-id">${f.id}</div>
+              </div>`;
+          }).join('');
+
+          listEl.querySelectorAll('.scene-item').forEach((el) => {
+            el.addEventListener('click', () => {
+              const found = currentFeatures.find((f) => f.id === el.dataset.id);
+              if (found) selectScene(found);
+            });
+          });
+
+          selectScene(currentFeatures[0]);
+        } catch (err) {
+          countEl.textContent = 'error';
+          statusEl.textContent = `STAC query failed: ${err.message}`;
+          listEl.innerHTML = `<div style="padding:14px; font-size:12px; color:var(--rose);">Failed to reach Earth Search STAC API: ${err.message}</div>`;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Query Live STAC in Current Map View';
+        }
+      }
+
+      function searchCurrentBounds() {
+        const b = map.getBounds();
+        // Keep query bbox tight around center so we return relevant local tiles
+        const c = map.getCenter();
+        const dx = Math.min(0.45, (b.getEast() - b.getWest()) * 0.35);
+        const dy = Math.min(0.35, (b.getNorth() - b.getSouth()) * 0.35);
+        querySTAC([c.lng - dx, c.lat - dy, c.lng + dx, c.lat + dy]);
+      }
+
+      // Event listeners
+      document.querySelectorAll('[data-aoi]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-aoi]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const aoi = AOIS[btn.dataset.aoi];
+          map.flyTo({ center: aoi.center, zoom: aoi.zoom, duration: 900 });
+          map.once('moveend', searchCurrentBounds);
+        });
+      });
+
+      const cloudSlider = document.getElementById('cloudSlider');
+      cloudSlider.addEventListener('input', (e) => {
+        maxCloud = Number(e.target.value);
+        document.getElementById('cloudLabel').textContent = `≤ ${maxCloud}%`;
+      });
+      cloudSlider.addEventListener('change', searchCurrentBounds);
+
+      document.querySelectorAll('[data-days]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-days]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          lookbackDays = Number(btn.dataset.days);
+          searchCurrentBounds();
+        });
+      });
+
+      document.getElementById('btnSearchViewport').addEventListener('click', searchCurrentBounds);
+
+      document.querySelectorAll('[data-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-style]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          map.setStyle(STYLES[btn.dataset.style]);
+          map.once('style.load', ensureFootprintLayers);
+        });
+      });
+
+      document.querySelectorAll('[data-index]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-index]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeIndex = btn.dataset.index;
+          document.getElementById('codeOutput').textContent = generatePythonSnippet(selectedFeature);
+        });
+      });
+
+      document.getElementById('btnCopyCode').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('codeOutput').textContent);
+          e.target.textContent = 'Copied!';
+          setTimeout(() => { e.target.textContent = 'Copy Snippet'; }, 1400);
+        } catch (_) {}
+      });
+
+      map.on('load', () => {
+        ensureFootprintLayers();
+        searchCurrentBounds();
+      });
+    })();
+  </script>
+</body>
+</html>

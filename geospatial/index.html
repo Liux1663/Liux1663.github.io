@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xin Liu — Senior 3D WebGIS (CesiumJS) &amp; Cloud-Native Remote Sensing Engineer</title>
+  <meta name="description" content="Independent Senior Geospatial Systems Engineer specializing in CesiumJS 3D Tiles performance optimization, custom WebGL weather/telemetry visualization, and cloud-native Python STAC/COG/GDAL/PostGIS pipelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0d1424;
+      --bg-card: #111b30;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.08), transparent 34%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+    }
+    .brand span.mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--accent) !important;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+    .nav-cta:hover {
+      background: rgba(56, 189, 248, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 880px;
+      margin-bottom: 20px;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 740px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #16233d; transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+    .stack-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .sec-desc {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 15px;
+    }
+
+    /* Live Demo Cards */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      background: linear-gradient(180deg, rgba(17, 27, 48, 0.94), rgba(11, 18, 33, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .demo-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .demo-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+    .demo-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .live-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .demo-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+    .demo-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .demo-specs {
+      list-style: none;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .demo-specs li::before {
+      content: "→ ";
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+    .demo-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Capabilities Grid */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .cap-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .cap-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+    .cap-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .cap-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cap-tags {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Pricing / Engagement */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .tier-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-card.featured {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.09), rgba(13, 20, 36, 0.96));
+    }
+    .tier-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .tier-price {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .tier-cadence {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .tier-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+    .tier-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Engineering Standards / Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(17, 27, 48, 0.95), rgba(11, 18, 33, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .contact-box h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .contact-box p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+    .contact-meta {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      display: grid;
+      gap: 12px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+      padding-bottom: 8px;
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-k { color: var(--muted); }
+    .meta-v { color: var(--text); text-align: right; }
+    .meta-v a { color: var(--accent); text-decoration: underline; }
+
+    footer {
+      padding: 32px 0;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .contact-box { grid-template-columns: 1fr; padding: 24px; }
+      .hero { padding: 48px 0 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Xin Liu</span>
+        <span class="mono">// 3D WebGIS &amp; Geospatial Engineering</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demos">Live Demos</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#contact" class="nav-cta">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">AVAILABLE FOR OVERSEAS CONTRACT &amp; FIXED-SCOPE DELIVERY</div>
+        <h1>High-Performance <span class="hl">CesiumJS 3D WebGIS</span> &amp; Cloud-Native <span class="hl">Remote Sensing</span> Pipelines</h1>
+        <p class="hero-sub">
+          Senior Geospatial Systems Engineer helping aerospace, climate-tech, drone, maritime, and urban digital-twin teams fix slow 3D globes, build custom WebGL scientific visualizations, and automate petabyte-scale Sentinel-2 / COG / PostGIS data pipelines.
+        </p>
+        <div class="hero-actions">
+          <a href="./demo-cesium-3d/" class="btn btn-primary">Launch Demo 01: CesiumJS 3D Optimizer →</a>
+          <a href="./demo-stac-rs/" class="btn btn-secondary">Launch Demo 02: Live STAC Sentinel-2 Explorer →</a>
+          <a href="#contact" class="btn btn-ghost">Request Performance Audit</a>
+        </div>
+        <div class="stack-bar">
+          <span class="chip">CesiumJS / 3D Tiles</span>
+          <span class="chip">WebGL / GLSL Shaders</span>
+          <span class="chip">MapLibre GL / Deck.gl</span>
+          <span class="chip">Python / GDAL / Rasterio</span>
+          <span class="chip">STAC / COG / TiTiler</span>
+          <span class="chip">PostGIS / pgRouting</span>
+          <span class="chip">Sentinel-2 / Landsat / SAR</span>
+          <span class="chip">TypeScript / FastAPI / Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Interactive Proof of Engineering</div>
+            <h2 class="sec-title">Live Open-Data Demos (Zero Slides, Real Code)</h2>
+          </div>
+          <p class="sec-desc">
+            Every demo runs live in your browser on 100% public open data (Open-Meteo, Element84 AWS Earth Search STAC, OpenStreetMap) with zero API keys required.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div>
+              <div class="demo-badge-row">
+                <span class="demo-id">DEMO_01 // 3D WEBGIS PERFORMANCE</span>
+                <span class="live-pill">LIVE INTERACTIVE</span>
+              </div>
+              <h3>CesiumJS 3D Urban Telemetry &amp; Live Wind Flow Optimizer</h3>
+              <p>
+                Side-by-side interactive stress benchmark comparing naive <code>Entity</code> rendering against batched <code>PrimitiveCollection</code> / <code>GeometryInstance</code> rendering up to 5,000 3D features, paired with a real-time Open-Meteo wind streamline field and 3D geodesic measurement tools.
+              </p>
+              <ul class="demo-specs">
+                <li>Live FPS, frame-time (ms), and draw-mode telemetry HUD</li>
+                <li>One-click toggle: Unbatched Entities (~12–25 FPS) vs. Batched Primitives (60 FPS)</li>
+                <li>Real-time Open-Meteo spatial wind vector grid over SF, NYC, Rotterdam &amp; Tokyo</li>
+                <li>Interactive 3D surface distance &amp; coordinate inspection tool</li>
+              </ul>
+            </div>
+            <div class="demo-footer">
+              <a href="./demo-cesium-3d/" class="btn btn-primary">Open Live 3D Lab →</a>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div>
+              <div class="demo-badge-row">
+                <span class="demo-id">DEMO_02 // CLOUD-NATIVE REMOTE SENSING</span>
+                <span class="live-pill">LIVE AWS STAC API</span>
+              </div>
+              <h3>Sentinel-2 STAC Explorer &amp; Python COG / PostGIS Pipeline</h3>
+              <p>
+                Queries Element84's public AWS Earth Search v1 STAC API live in-browser across real commercial AOIs (AgTech, solar/mining, ports, or any custom viewport), inspects cloud-free Sentinel-2 L2A scenes, and generates ready-to-run Python <code>rasterio</code> / <code>rioxarray</code> + PostGIS ingestion code bound to each scene's real S3 COG URLs.
+              </p>
+              <ul class="demo-specs">
+                <li>Real-time STAC spatial + temporal + cloud-cover search on MapLibre GL</li>
+                <li>Live Sentinel-2 footprint overlays, thumbnail previews &amp; COG band inspection</li>
+                <li>Dynamic Python NDVI / NDWI / NBR + SCL cloud-masking code generator</li>
+                <li>Downloadable clean-room <code>stac_cog_pipeline.py</code> &amp; PostGIS schema</li>
+              </ul>
+            </div>
+            <div class="demo-footer">
+              <a href="./demo-stac-rs/" class="btn btn-primary">Open Live STAC Explorer →</a>
+              <a href="./demo-stac-rs/code/stac_cog_pipeline.py" class="btn btn-ghost" download>Download Python Pipeline</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Core Technical Specializations</div>
+            <h2 class="sec-title">Engineering Problems I Solve</h2>
+          </div>
+          <p class="sec-desc">
+            Focused on hard geospatial bottlenecks where generic frontend developers stall and enterprise GIS vendors overcharge.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-card">
+            <div class="cap-num">01 // PERFORMANCE RESCUE</div>
+            <h3>CesiumJS &amp; 3D Tiles Optimization</h3>
+            <p>
+              Eliminating 10–15 FPS stutters, browser OOM crashes, and GPU memory leaks through Primitive batching, instancing, SSE/LOD tuning, request-render scheduling, and Draco/KTX2 3D Tiles pipelines.
+            </p>
+            <div class="cap-tags">CesiumJS · 3D Tiles · WebGL2 · Memory Profiling</div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-num">02 // SCIENTIFIC VISUALIZATION</div>
+            <h3>Weather, Ocean &amp; Telemetry Shaders</h3>
+            <p>
+              Real-time wind/current particle fields, NetCDF/GRIB2 raster overlays, drone/UAV flight corridors, AIS vessel tracks, and satellite swath/coverage visualization directly on 3D terrain.
+            </p>
+            <div class="cap-tags">GLSL · Canvas/WebGL · NetCDF · CZML · Terrain</div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-num">03 // CLOUD-NATIVE EO DATA</div>
+            <h3>STAC, COG &amp; Automated Raster ETL</h3>
+            <p>
+              Serverless and containerized Python pipelines for Sentinel-2, Landsat, and SAR ingestion: SCL cloud masking, spectral indices (NDVI/NDWI/NBR), zonal statistics, and dynamic TiTiler serving.
+            </p>
+            <div class="cap-tags">Python · GDAL · Rasterio · rioxarray · STAC/COG</div>
+          </div>
+
+          <div class="cap-card">
+            <div class="cap-num">04 // SPATIAL BACKENDS</div>
+            <h3>PostGIS Architecture &amp; GeoAI APIs</h3>
+            <p>
+              High-throughput spatial indexing (GiST/BRIN), MVT vector tile serving, FastAPI geospatial microservices, and deterministic spatial query tooling for analytics and AI agent workflows.
+            </p>
+            <div class="cap-tags">PostGIS · FastAPI · Martin/pg_tileserv · Docker</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engagements">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Transparent Delivery Models</div>
+            <h2 class="sec-title">How We Can Work Together</h2>
+          </div>
+          <p class="sec-desc">
+            Start small with a fixed-scope diagnostic or prototype — zero long-term lock-in, clean Git PRs, full IP transfer.
+          </p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div>
+              <div class="tier-label">TIER 01 // FAST WIN</div>
+              <div class="tier-price">$500</div>
+              <div class="tier-cadence">Fixed Scope · 48–72 Hour Turnaround</div>
+              <ul class="tier-list">
+                <li>Deep performance profiling of your CesiumJS viewer or GDAL/PostGIS pipeline</li>
+                <li>Root-cause diagnostic report (FPS, GPU VRAM, SQL plans, tile payloads)</li>
+                <li>Direct Git PR fixing the #1 frame-rate or pipeline bottleneck</li>
+                <li>Before/after benchmark metrics &amp; Loom walkthrough</li>
+              </ul>
+            </div>
+            <a href="mailto:liux1663@163.com?subject=Geospatial%20Performance%20Audit%20($500%20Fixed%20Scope)" class="btn btn-secondary">Request $500 Audit</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <div class="tier-label">TIER 02 // MOST POPULAR</div>
+              <div class="tier-price">$1,500 – $2,500</div>
+              <div class="tier-cadence">Fixed Milestone · 1–2 Weeks Delivery</div>
+              <ul class="tier-list">
+                <li>Custom CesiumJS / MapLibre 3D viewer or scientific visualization module</li>
+                <li>OR automated Python STAC / COG / PostGIS satellite ingestion pipeline</li>
+                <li>Clean TypeScript / Python architecture + Dockerized deployment</li>
+                <li>Full source code, documentation &amp; handover session</li>
+              </ul>
+            </div>
+            <a href="mailto:liux1663@163.com?subject=Custom%203D%20WebGIS%20%2F%20STAC%20Pipeline%20Inquiry" class="btn btn-primary">Scope Fixed-Price Build</a>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <div class="tier-label">TIER 03 // DEDICATED</div>
+              <div class="tier-price">$65 – $85 / hr</div>
+              <div class="tier-cadence">Weekly Milestone · 20–40 hrs / week</div>
+              <ul class="tier-list">
+                <li>Embedded senior geospatial engineer on your existing Git repo</li>
+                <li>End-to-end 3D digital twin, EO analytics platform, or GeoAI backend</li>
+                <li>Async-first written updates + overlapping EU / US calls</li>
+                <li>Available via direct invoice or Upwork escrow</li>
+              </ul>
+            </div>
+            <a href="mailto:liux1663@163.com?subject=Dedicated%20Geospatial%20Engineering%20Contract" class="btn btn-secondary">Discuss Contract Availability</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="sec-kicker">Direct Technical Inquiry</div>
+            <h2>Have a slow CesiumJS globe or a messy satellite data pipeline?</h2>
+            <p>
+              Send a 3-sentence summary of your dataset, stack, or bottleneck (or link to your repo/staging URL). You will get a concrete technical diagnosis and realistic scope estimate within 12 hours — no sales calls required.
+            </p>
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="mailto:liux1663@163.com?subject=Geospatial%20Engineering%20Project%20Inquiry" class="btn btn-primary">Email Technical Brief →</a>
+              <a href="https://github.com/Liux1663" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
+            </div>
+          </div>
+
+          <div class="contact-meta">
+            <div class="meta-row">
+              <span class="meta-k">Engineer</span>
+              <span class="meta-v">Xin Liu</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Focus</span>
+              <span class="meta-v">CesiumJS · WebGL · STAC/GDAL</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Email</span>
+              <span class="meta-v"><a href="mailto:liux1663@163.com">liux1663@163.com</a></span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">GitHub</span>
+              <span class="meta-v"><a href="https://github.com/Liux1663" target="_blank" rel="noopener noreferrer">github.com/Liux1663</a></span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Response SLA</span>
+              <span class="meta-v">&lt; 12 hours (UTC+8, async US/EU)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Data Compliance</span>
+              <span class="meta-v">100% Clean-Room &amp; Public Open Data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:12px;">
+      <span>© 2027 Xin Liu — Independent 3D WebGIS &amp; Geospatial Systems Engineering</span>
+      <span>Demos built exclusively on public open data (Open-Meteo · Element84 AWS STAC · OpenStreetMap)</span>
+    </div>
+  </footer>
+</body>
+</html>
